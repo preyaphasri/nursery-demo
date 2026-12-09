@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* ---------- โหมดตัวอย่าง: ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ---------- */
+(function(){
+  var KEY = "nw_demo_v1", BASE = 1796788200000;
+  var SEED = {"patients": {"DEMO-S01": {"hn": "DEMO-S01", "name": "ชิสุ #1 ปลอกคอฟ้า", "species": "dog", "sex": "M", "pen": "N2", "dob": 1796521800000, "birthWeight": 165, "dam": "แม่ชิสุ 'ข้าวปั้น' (ตัวอย่าง)", "damSize": "small", "marks": "Shih Tzu", "note": "ข้อมูลตัวอย่าง (demo) — คลอดธรรมชาติ แม่น้ำนมน้อย ลบได้ที่ 'ข้อมูลผู้ป่วย & จัดการ'", "active": true, "createdAt": 1796521800000, "updatedAt": 1796521800000}, "DEMO-S02": {"hn": "DEMO-S02", "name": "ชิสุ #2 ปลอกคอชมพู", "species": "dog", "sex": "F", "pen": "N2", "dob": 1796521800000, "birthWeight": 150, "dam": "แม่ชิสุ 'ข้าวปั้น' (ตัวอย่าง)", "damSize": "small", "marks": "Shih Tzu", "note": "ข้อมูลตัวอย่าง (demo) — คลอดธรรมชาติ แม่น้ำนมน้อย ลบได้ที่ 'ข้อมูลผู้ป่วย & จัดการ'", "active": true, "createdAt": 1796521800000, "updatedAt": 1796521800000}, "DEMO-S03": {"hn": "DEMO-S03", "name": "ชิสุ #3 ปลอกคอเขียว", "species": "dog", "sex": "M", "pen": "N2", "dob": 1796521800000, "birthWeight": 142, "dam": "แม่ชิสุ 'ข้าวปั้น' (ตัวอย่าง)", "damSize": "small", "marks": "Shih Tzu", "note": "ข้อมูลตัวอย่าง (demo) — คลอดธรรมชาติ แม่น้ำนมน้อย ลบได้ที่ 'ข้อมูลผู้ป่วย & จัดการ'", "active": true, "createdAt": 1796521800000, "updatedAt": 1796521800000}, "DEMO-S04": {"hn": "DEMO-S04", "name": "ชิสุ #4 ปลอกคอเหลือง", "species": "dog", "sex": "F", "pen": "N2", "dob": 1796521800000, "birthWeight": 118, "dam": "แม่ชิสุ 'ข้าวปั้น' (ตัวอย่าง)", "damSize": "small", "marks": "Shih Tzu", "note": "ข้อมูลตัวอย่าง (demo) — คลอดธรรมชาติ แม่น้ำนมน้อย ลบได้ที่ 'ข้อมูลผู้ป่วย & จัดการ'", "active": true, "createdAt": 1796521800000, "updatedAt": 1796521800000}}, "logs": {"demoS000": {"pid": "DEMO-S01", "at": 1796522700000, "initials": "AIM", "apgar": {"hr": 2, "rr": 2, "ri": 2, "mo": 2, "mm": 2, "total": 10}, "nvr": {"su": 2, "ro": 2, "rg": 2, "total": 6}, "createdAt": 1796522700000}, "demoS001": {"pid": "DEMO-S01", "at": 1796529000000, "initials": "AIM", "incTemp": 30.6, "weight": 165, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796529000000}, "demoS002": {"pid": "DEMO-S01", "at": 1796543400000, "initials": "PP", "incTemp": 30.6, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796543400000}, "demoS003": {"pid": "DEMO-S01", "at": 1796557800000, "initials": "AIM", "incTemp": 30.3, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796557800000}, "demoS004": {"pid": "DEMO-S01", "at": 1796572200000, "initials": "PP", "incTemp": 30.9, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796572200000}, "demoS005": {"pid": "DEMO-S01", "at": 1796586600000, "initials": "FA", "incTemp": 30.1, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796586600000}, "demoS006": {"pid": "DEMO-S01", "at": 1796601000000, "initials": "NK", "incTemp": 30.2, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796601000000}, "demoS007": {"pid": "DEMO-S01", "at": 1796615400000, "initials": "AIM", "incTemp": 30.8, "weight": 174.9, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796615400000}, "demoS008": {"pid": "DEMO-S01", "at": 1796629800000, "initials": "PP", "incTemp": 31.4, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796629800000}, "demoS009": {"pid": "DEMO-S01", "at": 1796644200000, "initials": "NK", "incTemp": 30.9, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796644200000}, "demoS010": {"pid": "DEMO-S01", "at": 1796658600000, "initials": "PP", "incTemp": 30.1, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796658600000}, "demoS011": {"pid": "DEMO-S01", "at": 1796673000000, "initials": "NK", "incTemp": 31.2, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796673000000}, "demoS012": {"pid": "DEMO-S01", "at": 1796687400000, "initials": "FA", "incTemp": 31.1, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796687400000}, "demoS013": {"pid": "DEMO-S01", "at": 1796701800000, "initials": "PP", "incTemp": 30.6, "weight": 188.9, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796701800000}, "demoS014": {"pid": "DEMO-S01", "at": 1796716200000, "initials": "FA", "incTemp": 30.7, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796716200000}, "demoS015": {"pid": "DEMO-S01", "at": 1796730600000, "initials": "NK", "incTemp": 30.7, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796730600000}, "demoS016": {"pid": "DEMO-S01", "at": 1796745000000, "initials": "FA", "incTemp": 30.6, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796745000000}, "demoS017": {"pid": "DEMO-S01", "at": 1796759400000, "initials": "NK", "incTemp": 30.6, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796759400000}, "demoS018": {"pid": "DEMO-S01", "at": 1796773800000, "initials": "FA", "incTemp": 31.0, "weight": 204.0, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796773800000}, "demoS019": {"pid": "DEMO-S02", "at": 1796522700000, "initials": "AIM", "apgar": {"hr": 2, "rr": 2, "ri": 1, "mo": 2, "mm": 2, "total": 9}, "nvr": {"su": 2, "ro": 2, "rg": 2, "total": 6}, "createdAt": 1796522700000}, "demoS020": {"pid": "DEMO-S02", "at": 1796529000000, "initials": "FA", "incTemp": 31.1, "weight": 150, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796529000000}, "demoS021": {"pid": "DEMO-S02", "at": 1796543400000, "initials": "NK", "incTemp": 30.0, "feed": "esbilac", "volume": 4.4, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796543400000}, "demoS022": {"pid": "DEMO-S02", "at": 1796557800000, "initials": "FA", "incTemp": 30.6, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796557800000}, "demoS023": {"pid": "DEMO-S02", "at": 1796572200000, "initials": "NK", "incTemp": 30.5, "feed": "esbilac", "volume": 4.5, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796572200000}, "demoS024": {"pid": "DEMO-S02", "at": 1796586600000, "initials": "NK", "incTemp": 31.2, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796586600000}, "demoS025": {"pid": "DEMO-S02", "at": 1796601000000, "initials": "NK", "incTemp": 30.3, "feed": "esbilac", "volume": 4.6, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796601000000}, "demoS026": {"pid": "DEMO-S02", "at": 1796615400000, "initials": "AIM", "incTemp": 30.7, "weight": 157.5, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796615400000}, "demoS027": {"pid": "DEMO-S02", "at": 1796629800000, "initials": "PP", "incTemp": 30.6, "feed": "esbilac", "volume": 4.6, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796629800000}, "demoS028": {"pid": "DEMO-S02", "at": 1796644200000, "initials": "FA", "incTemp": 31.1, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796644200000}, "demoS029": {"pid": "DEMO-S02", "at": 1796658600000, "initials": "FA", "incTemp": 30.5, "feed": "esbilac", "volume": 4.7, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796658600000}, "demoS030": {"pid": "DEMO-S02", "at": 1796673000000, "initials": "AIM", "incTemp": 30.5, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796673000000}, "demoS031": {"pid": "DEMO-S02", "at": 1796687400000, "initials": "NK", "incTemp": 31.1, "feed": "esbilac", "volume": 4.8, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796687400000}, "demoS032": {"pid": "DEMO-S02", "at": 1796701800000, "initials": "NK", "incTemp": 30.2, "weight": 165.4, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 4, "stoolNote": "เหลือง", "createdAt": 1796701800000}, "demoS033": {"pid": "DEMO-S02", "at": 1796716200000, "initials": "AIM", "incTemp": 30.0, "feed": "esbilac", "volume": 4.9, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796716200000}, "demoS034": {"pid": "DEMO-S02", "at": 1796730600000, "initials": "PP", "incTemp": 31.1, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796730600000}, "demoS035": {"pid": "DEMO-S02", "at": 1796745000000, "initials": "PP", "incTemp": 31.0, "feed": "esbilac", "volume": 4.9, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796745000000}, "demoS036": {"pid": "DEMO-S02", "at": 1796759400000, "initials": "PP", "incTemp": 30.6, "feed": "dam", "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796759400000}, "demoS037": {"pid": "DEMO-S02", "at": 1796773800000, "initials": "PP", "incTemp": 31.4, "weight": 170.3, "feed": "esbilac", "volume": 5.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796773800000}, "demoS038": {"pid": "DEMO-S03", "at": 1796522700000, "initials": "AIM", "apgar": {"hr": 2, "rr": 1, "ri": 2, "mo": 2, "mm": 2, "total": 9}, "nvr": {"su": 2, "ro": 2, "rg": 2, "total": 6}, "createdAt": 1796522700000}, "demoS039": {"pid": "DEMO-S03", "at": 1796529000000, "initials": "AIM", "incTemp": 30.6, "weight": 142, "feed": "esbilac", "volume": 3.9, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796529000000}, "demoS040": {"pid": "DEMO-S03", "at": 1796543400000, "initials": "AIM", "incTemp": 30.2, "feed": "esbilac", "volume": 3.9, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796543400000}, "demoS041": {"pid": "DEMO-S03", "at": 1796557800000, "initials": "NK", "incTemp": 31.4, "feed": "esbilac", "volume": 3.9, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796557800000}, "demoS042": {"pid": "DEMO-S03", "at": 1796572200000, "initials": "FA", "incTemp": 30.4, "feed": "esbilac", "volume": 4.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796572200000}, "demoS043": {"pid": "DEMO-S03", "at": 1796586600000, "initials": "NK", "incTemp": 31.4, "feed": "esbilac", "volume": 4.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796586600000}, "demoS044": {"pid": "DEMO-S03", "at": 1796601000000, "initials": "AIM", "incTemp": 30.3, "feed": "esbilac", "volume": 4.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796601000000}, "demoS045": {"pid": "DEMO-S03", "at": 1796615400000, "initials": "NK", "incTemp": 31.4, "weight": 149.1, "feed": "esbilac", "volume": 4.1, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796615400000}, "demoS046": {"pid": "DEMO-S03", "at": 1796629800000, "initials": "PP", "incTemp": 30.1, "feed": "esbilac", "volume": 4.1, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796629800000}, "demoS047": {"pid": "DEMO-S03", "at": 1796644200000, "initials": "FA", "incTemp": 30.3, "feed": "esbilac", "volume": 4.1, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796644200000}, "demoS048": {"pid": "DEMO-S03", "at": 1796658600000, "initials": "FA", "incTemp": 30.0, "feed": "esbilac", "volume": 4.2, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 4, "stoolNote": "เหลือง", "createdAt": 1796658600000}, "demoS049": {"pid": "DEMO-S03", "at": 1796673000000, "initials": "AIM", "incTemp": 31.2, "feed": "esbilac", "volume": 4.2, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796673000000}, "demoS050": {"pid": "DEMO-S03", "at": 1796687400000, "initials": "NK", "incTemp": 30.1, "feed": "esbilac", "volume": 4.3, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796687400000}, "demoS051": {"pid": "DEMO-S03", "at": 1796701800000, "initials": "PP", "incTemp": 30.3, "weight": 158.0, "feed": "esbilac", "volume": 4.3, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 5, "stoolNote": "เหลือง เละ", "createdAt": 1796701800000}, "demoS052": {"pid": "DEMO-S03", "at": 1796716200000, "initials": "FA", "incTemp": 30.0, "feed": "esbilac", "volume": 4.3, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796716200000}, "demoS053": {"pid": "DEMO-S03", "at": 1796730600000, "initials": "AIM", "incTemp": 30.5, "feed": "esbilac", "volume": 4.4, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796730600000}, "demoS054": {"pid": "DEMO-S03", "at": 1796745000000, "initials": "AIM", "incTemp": 30.2, "feed": "esbilac", "volume": 4.4, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 5, "stoolNote": "เหลือง เละ", "createdAt": 1796745000000}, "demoS055": {"pid": "DEMO-S03", "at": 1796759400000, "initials": "PP", "incTemp": 31.2, "feed": "esbilac", "volume": 4.5, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796759400000}, "demoS056": {"pid": "DEMO-S03", "at": 1796773800000, "initials": "PP", "incTemp": 31.2, "weight": 165.9, "feed": "esbilac", "volume": 4.5, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796773800000}, "demoS057": {"pid": "DEMO-S04", "at": 1796522700000, "initials": "AIM", "apgar": {"hr": 1, "rr": 1, "ri": 1, "mo": 1, "mm": 2, "total": 6}, "nvr": {"su": 1, "ro": 1, "rg": 1, "total": 3}, "createdAt": 1796522700000}, "demoS058": {"pid": "DEMO-S04", "at": 1796529000000, "initials": "FA", "incTemp": 30.9, "weight": 118, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796529000000}, "demoS059": {"pid": "DEMO-S04", "at": 1796543400000, "initials": "PP", "incTemp": 31.3, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796543400000}, "demoS060": {"pid": "DEMO-S04", "at": 1796557800000, "initials": "PP", "incTemp": 31.0, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796557800000}, "demoS061": {"pid": "DEMO-S04", "at": 1796572200000, "initials": "PP", "incTemp": 31.0, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 3, "stoolNote": "เหลือง", "createdAt": 1796572200000}, "demoS062": {"pid": "DEMO-S04", "at": 1796586600000, "initials": "AIM", "incTemp": 31.0, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796586600000}, "demoS063": {"pid": "DEMO-S04", "at": 1796601000000, "initials": "NK", "incTemp": 31.2, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796601000000}, "demoS064": {"pid": "DEMO-S04", "at": 1796615400000, "initials": "NK", "incTemp": 30.6, "weight": 116.7, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 4, "stoolNote": "เหลือง", "createdAt": 1796615400000}, "demoS065": {"pid": "DEMO-S04", "at": 1796629800000, "initials": "FA", "incTemp": 30.2, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796629800000}, "demoS066": {"pid": "DEMO-S04", "at": 1796644200000, "initials": "AIM", "incTemp": 30.3, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796644200000}, "demoS067": {"pid": "DEMO-S04", "at": 1796658600000, "initials": "AIM", "incTemp": 30.4, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 5, "stoolNote": "เหลือง เละ", "createdAt": 1796658600000}, "demoS068": {"pid": "DEMO-S04", "at": 1796673000000, "initials": "PP", "incTemp": 30.4, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796673000000}, "demoS069": {"pid": "DEMO-S04", "at": 1796687400000, "initials": "NK", "incTemp": 31.3, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796687400000}, "demoS070": {"pid": "DEMO-S04", "at": 1796701800000, "initials": "AIM", "incTemp": 30.2, "weight": 120.4, "feed": "esbilac", "volume": 2.1, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 6, "stoolNote": "เหลว มีมูก", "createdAt": 1796701800000}, "demoS071": {"pid": "DEMO-S04", "at": 1796716200000, "initials": "NK", "incTemp": 30.8, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796716200000}, "demoS072": {"pid": "DEMO-S04", "at": 1796730600000, "initials": "PP", "incTemp": 30.4, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "createdAt": 1796730600000}, "demoS073": {"pid": "DEMO-S04", "at": 1796745000000, "initials": "NK", "incTemp": 31.0, "feed": "esbilac", "volume": 2.0, "suckle": "good", "urine": "yes", "urineColor": "pale", "fecal": 6, "stoolNote": "เหลว มีมูก", "createdAt": 1796745000000}, "demoS074": {"pid": "DEMO-S04", "at": 1796759400000, "initials": "AIM", "incTemp": 30.4, "feed": "esbilac", "volume": 2.0, "suckle": "weak", "urine": "yes", "urineColor": "pale", "createdAt": 1796759400000}, "demoS075": {"pid": "DEMO-S04", "at": 1796773800000, "initials": "NK", "incTemp": 30.3, "weight": 116.7, "feed": "esbilac", "volume": 2.0, "suckle": "weak", "urine": "yes", "urineColor": "dark", "note": "แจ้งหมอ: นน.ลด + ถ่ายเหลว", "createdAt": 1796773800000}}, "settings": {"main": {}}};
+  function fresh(){
+    var shift = Date.now() - BASE + 3*3600e3, o = JSON.parse(JSON.stringify(SEED));
+    Object.keys(o.patients).forEach(function(k){ var p=o.patients[k]; ["dob","createdAt","updatedAt"].forEach(function(f){ if(p[f]) p[f]+=shift; }); });
+    Object.keys(o.logs).forEach(function(k){ var l=o.logs[k]; l.at+=shift; l.createdAt+=shift; });
+    return o;
+  }
+  window.READONLY = true;
+  var mem = fresh();
+  function save(){}
+  window.resetDemo = function(){ mem = fresh(); save(); location.hash = ""; location.reload(); };
+  var api = {
+    getAllData: function(){ return JSON.stringify({patients:mem.patients, logs:mem.logs, settings:mem.settings, execUrl:""}); },
+    writeDoc: function(){ throw new Error("ตัวอย่างนี้อ่านอย่างเดียว"); },
+    deleteDoc: function(){ throw new Error("ตัวอย่างนี้อ่านอย่างเดียว"); }
+  };
+  function runner(ok, fail){
+    return new Proxy({}, {get: function(t, fn){
+      if (fn === "withSuccessHandler") return function(h){ return runner(h, fail); };
+      if (fn === "withFailureHandler") return function(h){ return runner(ok, h); };
+      return function(){ var a = arguments; setTimeout(function(){ try { var r = api[fn].apply(null, a); ok && ok(r); } catch(e){ fail && fail(e); } }, 10); };
+    }});
+  }
+  window.google = {script: {run: runner(null, null), url: {getLocation: function(cb){ setTimeout(function(){ cb({parameter:{}, hash:""}); }, 0); }}}};
+})();
+</script>
+<script>window.addEventListener("error",function(e){var t="เกิดข้อผิดพลาดในหน้าเว็บ: "+(e.message||"")+" (บรรทัด "+(e.lineno||"?")+") — ตรวจว่าวางไฟล์ Index ครบถึงบรรทัดสุดท้าย";var f=function(){var a=document.getElementById("app");if(a){a.textContent=t;a.style.cssText="padding:20px;color:#c8372d;font-weight:600";}};if(document.getElementById("app"))f();else document.addEventListener("DOMContentLoaded",f);});</script>
+<title>Nursery Ward Monitor — ตัวอย่าง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script>/* qrcodejs 1.0.0 (MIT, davidshimjs) */
+var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
+</script>
+<style>
+:root{
+  --bg:#eef6fc; --card:#ffffff; --ink:#1b2a38; --muted:#5f7385; --line:#d5e5f2;
+  --accent:#2a7bbf; --accent-soft:#dcedfa; --accent-ink:#ffffff;
+  --red:#c8372d; --red-soft:#fde8e6; --yellow:#b07614; --yellow-soft:#fdf2d8; --green:#23845a; --green-soft:#ddf3e8;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1b26; --card:#16263a; --ink:#e6f0f8; --muted:#93a9bd; --line:#24384e;
+    --accent:#7cc0f2; --accent-soft:#1c3550; --accent-ink:#0f1b26;
+    --red:#ff7f73; --red-soft:#3b2226; --yellow:#efb556; --yellow-soft:#3a3020; --green:#62cf98; --green-soft:#1a3a2d; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;font-size:15px;line-height:1.5}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:8px;font-weight:500}
+nav a.on{background:var(--accent-soft);color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px}
+h2{font-size:17px;margin:0 0 10px}
+h3{font-size:15px;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+.grid{display:grid;gap:14px}
+@media(min-width:820px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.red{background:var(--red-soft);color:var(--red)}
+.pill.yellow{background:var(--yellow-soft);color:var(--yellow)}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.pill.grey{background:var(--line);color:var(--muted)}
+.sdot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.sdot.info{background:var(--accent)}.sdot.red{background:var(--red)}.sdot.yellow{background:var(--yellow)}.sdot.green{background:var(--green)}.sdot.grey{background:var(--muted)}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{flex:1;min-width:120px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px}
+.stat b{font-size:24px;display:block}
+.stat.red{border-left:4px solid var(--red)}.stat.yellow{border-left:4px solid var(--yellow)}.stat.green{border-left:4px solid var(--green)}
+.pen-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.prow{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;align-items:flex-start}
+.prow:first-of-type{border-top:none}
+.prow .main{flex:1;min-width:0}
+.prow .name{font-weight:600}
+.issues{margin:4px 0 0;padding:0;list-style:none}
+.issues li{font-size:13px;display:flex;gap:6px;align-items:flex-start;margin:2px 0}
+.issues li .sdot{margin-top:5px;width:8px;height:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:500}
+.big{font-size:20px;font-weight:700}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:620px){.row.r3{grid-template-columns:repeat(3,1fr)}.row.r4{grid-template-columns:repeat(4,1fr)}}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:6px 12px 12px;margin:10px 0}
+legend{font-weight:600;font-size:14px;padding:0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{margin:0;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink);font-size:14px}
+.seg input{width:auto;margin:0}
+.seg label:has(input:checked){background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.fs-scale{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.fs-scale label{justify-content:center;padding:6px 0;flex-direction:column;gap:0;text-align:center}
+.fs-scale small{font-size:10px;color:var(--muted);line-height:1.2}
+button,.btn{font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:transparent;color:var(--accent)}
+button.danger{background:transparent;color:var(--red);border-color:var(--red)}
+button.tiny{padding:3px 8px;font-size:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.notice{padding:10px 14px;border-radius:10px;font-size:14px;margin-bottom:12px}
+.notice.info{background:var(--accent-soft)}
+.notice.warn{background:var(--yellow-soft);color:var(--ink)}
+.notice.err{background:var(--red-soft)}
+.recipe{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px}
+.recipe b{font-size:16px}
+.qrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.qrcard{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.qrcard img,.qrcard canvas{width:150px!important;height:150px!important;margin:0 auto;display:block}
+.qrcard .hn{font-family:"IBM Plex Mono",monospace;font-weight:600;margin-top:6px}
+svg text{font-family:"IBM Plex Sans Thai",sans-serif}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:500;z-index:20;display:none}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+.ref li{margin:4px 0}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+/* collapsible sections */
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;user-select:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .t{font-weight:600;white-space:nowrap}
+details.sec>summary .v{color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+details.sec>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 3px 2px;transition:transform .15s;flex:none}
+details.sec[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+details.sec[open]>summary{border-bottom:1px solid var(--line)}
+details.sec>.body{padding:12px 14px}
+details.sec.red{border-left:4px solid var(--red)}details.sec.yellow{border-left:4px solid var(--yellow)}details.sec.green{border-left:4px solid var(--green)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:8px}
+.tile{background:var(--bg);border-radius:10px;padding:8px 10px}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .n{font-size:19px;font-weight:700;line-height:1.3}
+.tile .s{font-size:12px;color:var(--muted)}
+.tile.red{background:var(--red-soft)}.tile.red .n{color:var(--red)}
+.tile.yellow{background:var(--yellow-soft)}.tile.yellow .n{color:var(--yellow)}
+.tile.green .n{color:var(--green)}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.meter>i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.meter.yellow>i{background:var(--yellow)}.meter.red>i{background:var(--red)}
+.phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+.phead h1{margin:0;font-size:20px}
+.mini{font-size:12px;color:var(--muted)}
+.ilist{list-style:none;margin:0;padding:0}
+.ilist li{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:3px 0}
+.ilist li .sdot{margin-top:6px;width:8px;height:8px}
+.prow2{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;align-items:center}
+.prow2:first-child{border-top:none}
+.prow2 .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow2 .meta{grid-column:2/4;font-size:12px;color:var(--muted)}
+.prow2 .meta b{color:var(--ink);font-weight:600}
+.prow2 .meta .bad{color:var(--red)}.prow2 .meta .warn{color:var(--yellow)}
+.fs-legend{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px}
+.fs-legend div{text-align:center;font-size:11px;padding:4px 0;border-radius:6px;background:var(--bg);color:var(--muted)}
+.fs-legend div b{display:block;font-size:13px;color:var(--ink)}
+.fs-legend .g{background:var(--green-soft)}.fs-legend .y{background:var(--yellow-soft)}.fs-legend .r{background:var(--red-soft)}
+.fs-legend .cur{outline:2px solid var(--accent)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.toolbar .btn,.toolbar button{padding:6px 12px;font-size:13px}
+@media(max-width:520px){.bar{padding:8px 12px;gap:4px}nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{padding:5px 9px;white-space:nowrap;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#"><span class="dot"></span>Nursery Ward Monitor</a>
+  <nav id="nav">
+    <a href="#" data-r="">แดชบอร์ด</a>
+    <a href="#qr" data-r="qr">QR</a>
+    <a href="#ref" data-r="ref">เกณฑ์อ้างอิง</a>
+  </nav>
+</div></header>
+<div style="background:#fff7e0;border-bottom:1px solid #f0dfb0;font-size:13px;padding:6px 16px;text-align:center;color:#6b5414">ตัวอย่างการใช้งาน (อ่านอย่างเดียว) — ข้อมูลสมมติ ลูกชิสุ 1 ครอก · กดดูรายตัวและเปิด/ปิดแต่ละหัวข้อได้</div>
+<main id="app"><div class="empty">กำลังโหลดข้อมูล…</div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   Nursery Ward Monitor — puppy / kitten
+   Clinical thresholds from:
+   [G]  Grundy SA. Canine Neonatal Health. Vet Clin Small Anim 2023
+   [CD] Cain J, Davidson A. Canine Cesarean Section. Vet Clin Small Anim 2023
+   [DC] Davidson A, Cain J. Canine Pregnancy, Eutocia, and Dystocia. Vet Clin Small Anim 2023
+   ============================================================ */
+const H = 3600e3, D = 24*H;
+const DEFAULTS = {
+  kcalPerKgDog: 200,          // [G] 200 kcal/kg/day up to 4 wk
+  kcalPerKgCat: 200,          // journals are canine; editable for kittens
+  stomachMlPer100g: 4,        // [G] 4 mL/100 g
+  esbilacKcalPerTbspPowder: 31.6, // Esbilac label: 31.6 kcal/tbsp powder
+  esbilacKcalPerMl: 0.88,     // label: 13.2 kcal/tbsp (15 mL) reconstituted 1:2
+  coloboostTotalMl: 60,       // label (Amcovet TH): 1 scoop + warm water to 60 mL
+  coloboostKcalPer60: null,   // not published — fill from label
+  fecalGreenMin: 2, fecalGreenMax: 4, fecalRedMin: 6,
+  staleHours: 6,
+  baseUrl: ""
+};
+let S = {...DEFAULTS};
+let db = null, user = null, uid = null;
+let patients = [];          // [{id,...}]
+let recentLogs = [];        // last 4 days, all patients
+let patLogs = {pid:null, logs:[], unsub:null, loaded:false};
+let loaded = {patients:false, logs:false, settings:false};
+let route = "";
+const LOGWINDOW_START = Date.now() - 4*D;
+
+/* ---------- utils ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => (v === "" || v == null || isNaN(+v)) ? null : +v;
+const r1 = v => v == null ? "–" : (Math.round(v*10)/10).toLocaleString("th-TH");
+const r0 = v => v == null ? "–" : Math.round(v).toLocaleString("th-TH");
+const pidOf = hn => String(hn).trim().replace(/[^A-Za-z0-9-]/g, "-").replace(/-+/g,"-").replace(/^-|-$/g,"").slice(0,60);
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2600);}
+function fmtDT(ms){const d=new Date(ms);return d.toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});}
+function fmtAge(ms){ if(ms==null) return "–"; const d=ms/D; if(d<2) return r1(ms/H)+" ชม."; return Math.floor(d)+" วัน "+Math.floor((ms%D)/H)+" ชม."; }
+function localInput(ms){const d=new Date(ms - new Date(ms).getTimezoneOffset()*6e4);return d.toISOString().slice(0,16);}
+const LV = {red:3, yellow:2, green:1, grey:0};
+const worst = arr => arr.reduce((a,b)=> LV[b]>LV[a]?b:a, "green");
+const LVTXT = {red:"แดง · ดูทันที", yellow:"เหลือง · เฝ้าระวัง", green:"ปกติ", grey:"ยังไม่มีข้อมูล"};
+
+/* ---------- clinical reference ---------- */
+// Ambient (incubator) temperature — [G] Table 3 (adapted from Monson 1987, orphan puppies & kittens)
+function incubatorTarget(ageMs){
+  const d = ageMs/D;
+  if (d < 8)  return {lo:29.4, hi:32.2, label:"29.4–32.2 °C (0–7 วัน)"};
+  if (d < 29) return {lo:26.6, hi:26.6, label:"26.6 °C (8–28 วัน)", tol:1};
+  return {lo:null, hi:null, label:"> 28 วัน: นอกตารางอ้างอิง — ใช้อุณหภูมิห้องตามดุลยพินิจ"};
+}
+// Rectal temperature — [G] Table 4 (canine neonate)
+function rectalTarget(ageMs){
+  const d = ageMs/D;
+  if (d < 1.5)  return {lo:34.4, hi:36.0, label:"34.4–36.0 °C (0–24 ชม.)"};
+  if (d < 11)   return {lo:36.1, hi:37.2, label:"36.1–37.2 °C (~1 สัปดาห์)"};
+  if (d < 21)   return {lo:36.4, hi:37.1, label:"36.4–37.1 °C (~2 สัปดาห์)"};
+  return {lo:37.2, hi:38.1, label:"37.2–38.1 °C (~4 สัปดาห์)"};
+}
+function feedsPerDay(ageMs){ return ageMs/D < 7 ? {n:"6–8", per:7, int:"ทุก 3–4 ชม."} : {n:"4–6", per:5, int:"ทุก 4–6 ชม."}; } // [G]
+const kcalPerKg = p => p.species==="cat" ? S.kcalPerKgCat : S.kcalPerKgDog;
+const FEED = {dam:"นมแม่", coloboost:"ColoBoost", esbilac:"Esbilac", other:"อื่นๆ"};
+const FS_DESC = ["","แข็งมาก","แข็งพอดี","นิ่มมีรูป","นิ่มกองแบน","กองเละ","เหลวเป็นแอ่ง","เหลวเป็นน้ำ"];
+// Modified canine APGAR — [G] Table 7 (Veronesi 2009)
+const APGAR = [
+  {k:"hr", t:"Heart rate", o:["< 180 bpm","180–220 bpm","> 230 bpm"]},
+  {k:"rr", t:"Respiration", o:["ไม่ร้อง / < 6 ครั้ง/นาที","ร้องเบา / 6–15","ร้องดัง / > 15"]},
+  {k:"ri", t:"Reflex irritability", o:["ไม่มี","Grimace","Vigorous"]},
+  {k:"mo", t:"Motility", o:["Flaccid","งอขาได้บ้าง","เคลื่อนไหวดี"]},
+  {k:"mm", t:"Mucous membrane", o:["Cyanotic","Pale","Pink"]}];
+// Neonatal viability reflex — [G] Table 9 (Vassalo 2015)
+const NVR = [
+  {k:"su", t:"Suckle", o:["ไม่มี","อ่อน (>3 ครั้ง/นาที)","แรง (5 ครั้ง/นาที)"]},
+  {k:"ro", t:"Rooting", o:["ไม่มี","ช้า","ทันที"]},
+  {k:"rg", t:"Righting", o:["ไม่มี","ช้า","เร็ว"]}];
+const DAMSIZE = {small:"เล็ก ≤10 kg", medium:"กลาง 11–20 kg", large:"ใหญ่ >20 kg"};
+// Refined APGAR cut-offs by dam breed size — [G] Table 8
+function apgarClass(total, ageMs, size){
+  if (ageMs!=null && ageMs > 7.5*D) return {lv:"grey", t:"อายุ > 7 วัน (นอกตาราง)"};
+  const late = ageMs!=null && ageMs >= 24*H;
+  const sz = size || "small";
+  const noDistressMin = sz==="small" ? 5 : (sz==="large" && late ? 8 : 6);
+  if (total <= 3) return {lv:"red", t:"Severe distress (critical)"};
+  if (total < noDistressMin) return {lv:"yellow", t:"Moderate distress"};
+  return {lv:"green", t:"No distress"};
+}
+const nvrClass = t => t<=2 ? {lv:"red", t:"Weak vigor"} : t<=4 ? {lv:"yellow", t:"Moderate vigor"} : {lv:"green", t:"Normal vigor"};
+
+function ageAt(p, t){ return p.dob ? t - p.dob : null; }
+function feedKcalPerMl(type){
+  if (type==="esbilac") return S.esbilacKcalPerMl;
+  if (type==="coloboost") return S.coloboostKcalPer60 ? S.coloboostKcalPer60/S.coloboostTotalMl : null;
+  return null;
+}
+
+/* ---------- evaluation (the alert engine) ---------- */
+function evaluate(p, logsAll, now=Date.now()){
+  const logs = logsAll.filter(l=>l.pid===p.id).sort((a,b)=>a.at-b.at);
+  const issues = []; const m = {};
+  const add = (level, text, cat) => issues.push({level, text, cat});
+  const age = ageAt(p, now); m.age = age;
+
+  if (!logs.length){ return {level: "grey", issues:[{level:"grey", text:"ยังไม่มีบันทึก"}], m, logs}; }
+  const last = logs[logs.length-1]; m.lastAt = last.at;
+  if (now - last.at > S.staleHours*H) add("yellow", `ไม่มีบันทึกนานกว่า ${S.staleHours} ชม. (ล่าสุด ${fmtDT(last.at)})`, "ขาดการบันทึก");
+
+  // 1. Incubator temperature
+  const tl = [...logs].reverse().find(l=>l.incTemp!=null);
+  if (tl && age!=null){
+    const tg = incubatorTarget(ageAt(p, tl.at)); m.incTemp = tl.incTemp; m.incTarget = tg;
+    if (tg.lo!=null){
+      const tol = tg.tol||0, lo = tg.lo - tol, hi = tg.hi + tol;
+      if (tl.incTemp < lo - 2) add("red", `ตู้กกเย็นเกิน: ${tl.incTemp} °C (เป้า ${tg.label}) — เสี่ยง hypothermia`, "ตู้กกเย็น");
+      else if (tl.incTemp > hi + 2) add("red", `ตู้กกร้อนเกิน: ${tl.incTemp} °C (เป้า ${tg.label}) — เสี่ยง overheating`, "ตู้กกร้อน");
+      else if (tl.incTemp < lo || tl.incTemp > hi) add("yellow", `อุณหภูมิตู้กก ${tl.incTemp} °C นอกช่วง ${tg.label}`, "อุณหภูมิตู้กก");
+    }
+  }
+  // Rectal temp (optional)
+  const rl = [...logs].reverse().find(l=>l.rectTemp!=null);
+  if (rl && age!=null){
+    const rt = rectalTarget(ageAt(p, rl.at)); m.rectTemp = rl.rectTemp;
+    if (rl.rectTemp < 34.4) add("red", `Rectal ${rl.rectTemp} °C < 34.4 °C — ileus/เสี่ยงสำลัก: อุ่นตัวก่อนป้อนนม`, "Hypothermia");
+    else if (rl.rectTemp < rt.lo || rl.rectTemp > rt.hi) add("yellow", `Rectal ${rl.rectTemp} °C นอกช่วงปกติ ${rt.label}`, "Rectal temp ผิดปกติ");
+  }
+
+  // 2. Weight
+  const wl = logs.filter(l=>l.weight!=null);
+  if (wl.length){
+    const w = wl[wl.length-1]; m.weight = w.weight; m.weightAt = w.at;
+    const bw = num(p.birthWeight);
+    // reference ~24 h earlier (12–36 h window), closest to 24 h
+    let ref = null, best = 1e18;
+    for (const x of wl){ const dh = (w.at - x.at)/H; if (dh>=12 && dh<=36 && Math.abs(dh-24)<best){best=Math.abs(dh-24);ref=x;} }
+    const wAge = ageAt(p, w.at);
+    if (ref){
+      const dh = (w.at-ref.at)/H;
+      m.pct24 = (w.weight-ref.weight)/ref.weight*100*(24/dh); m.pctSpan = dh;
+    } else if (bw && wAge!=null && wAge<=36*H && wAge>=6*H){
+      m.pct24 = (w.weight-bw)/bw*100; m.pctSpan = wAge/H; m.pctVsBirth = true;
+    }
+    // First 24 h: loss vs birth weight [G]: >4% = mortality risk
+    if (bw && wAge!=null && wAge <= 30*H){
+      const loss = (bw - w.weight)/bw*100;
+      if (loss > 4) add("red", `น้ำหนักลด ${r1(loss)}% จากน้ำหนักแรกเกิดใน 24 ชม.แรก (>4% = risk factor)`, "น้ำหนักลด >4% วันแรก");
+      else if (loss > 0) add("yellow", `น้ำหนักลด ${r1(loss)}% จากแรกเกิด (เฝ้าระวัง, เกณฑ์แดง >4%)`, "น้ำหนักลดวันแรก");
+    } else if (m.pct24 != null){
+      // [G] expected daily gain 5–10%
+      if (m.pct24 < 0) add("red", `น้ำหนักลดลง ${r1(m.pct24)}%/24 ชม. — failure to gain weight`, "น้ำหนักลด");
+      else if (m.pct24 < 5) add("yellow", `น้ำหนักขึ้นเพียง ${r1(m.pct24)}%/24 ชม. (คาดหวัง 5–10%)`, "น้ำหนักขึ้นน้อย");
+    }
+    // Birth weight should double by 7–10 d [G]
+    if (bw && wAge!=null && wAge >= 10*D && w.weight < 2*bw) add("yellow", `อายุ ≥10 วัน น้ำหนักยังไม่ถึง 2 เท่าแรกเกิด (${r0(w.weight)} / ${r0(2*bw)} g)`, "น้ำหนักไม่ถึง 2 เท่า");
+    m.kcalTarget = kcalPerKg(p) * w.weight/1000;
+    m.bw = bw; m.wAge = wAge;
+    if (ref){ const dh=(w.at-ref.at)/H; m.refW = ref.weight; m.refAt = ref.at; m.expLo = ref.weight*(1+.05*dh/24); m.expHi = ref.weight*(1+.10*dh/24); }
+    else if (bw && wAge!=null && wAge<=36*H){ m.expLo = bw*0.96; m.expHi = null; m.expFirstDay = true; }
+    m.nextLo = w.weight*1.05; m.nextHi = w.weight*1.10;
+    if (bw && wAge!=null) m.dblTarget = 2*bw;
+    m.stomachMax = S.stomachMlPer100g * w.weight/100;
+  } else {
+    add("yellow", "ยังไม่มีบันทึกน้ำหนัก", "ไม่มีน้ำหนัก");
+  }
+
+  // 3. Feeding (last 24 h)
+  const f24 = logs.filter(l=>l.at > now - D && l.feed);
+  let kcal = 0, kcalKnown = true, formula = false, dam = false;
+  for (const f of f24){
+    if (f.feed==="dam"){ dam = true; continue; }
+    formula = true;
+    const k = feedKcalPerMl(f.feed);
+    if (k==null || f.volume==null) kcalKnown = false; else kcal += f.volume*k;
+    if (m.stomachMax && f.volume > m.stomachMax*1.05) add("yellow", `${fmtDT(f.at)} ป้อน ${f.volume} mL > ความจุกระเพาะ ~${r1(m.stomachMax)} mL — เสี่ยงสำลัก`, "ป้อนเกินความจุ");
+  }
+  m.kcal24 = formula ? kcal : null; m.feeds24 = f24.length; m.dam24 = dam;
+  m.ml24 = formula ? f24.filter(f=>f.feed!=="dam").reduce((a,f)=>a+(f.volume||0),0) : null;
+  const lf = [...logs].reverse().find(l=>l.feed && l.feed!=="dam") || [...logs].reverse().find(l=>l.feed);
+  m.food = lf ? lf.feed : null; m.foodKcalMl = lf ? feedKcalPerMl(lf.feed) : null;
+  if (m.kcalTarget && m.foodKcalMl) m.mlTarget = m.kcalTarget/m.foodKcalMl;
+  if (m.mlTarget && age!=null){ const fpd = feedsPerDay(age).per; m.mlPerFeed = Math.min(m.mlTarget/fpd, m.stomachMax||1e9); m.feedsPlan = Math.max(fpd, Math.ceil(m.mlTarget/(m.stomachMax||1e9))); }
+  if (formula && !dam && m.kcalTarget && kcalKnown){
+    const ratio = kcal/m.kcalTarget; m.kcalRatio = ratio;
+    const span = logs[0].at > now - D ? (now - logs[0].at)/D : 1; // admitted <24 h ago → pro-rate
+    const adj = ratio/Math.max(span, .25);
+    if (span >= .5){
+      if (adj < .5) add("red", `ได้พลังงาน ${r0(kcal)} kcal/24 ชม. = ${r0(ratio*100)}% ของเป้า ${r0(m.kcalTarget)} kcal`, "พลังงานต่ำมาก");
+      else if (adj < .8) add("yellow", `ได้พลังงาน ${r0(ratio*100)}% ของเป้า (${r0(kcal)} / ${r0(m.kcalTarget)} kcal)`, "พลังงานไม่ถึงเป้า");
+    }
+  }
+  if (formula && !kcalKnown) add("yellow", "ColoBoost ยังไม่มีค่า kcal (ตั้งค่า) — คำนวณพลังงานไม่ครบ", "ขาดค่า kcal");
+  if (!f24.length && logs[0].at < now - 6*H) add("yellow", "ไม่มีบันทึกการกินใน 24 ชม.", "ไม่มีบันทึกการกิน");
+  const sk = [...logs].reverse().find(l=>l.suckle);
+  if (sk && sk.at > now - D){
+    if (sk.suckle==="none") add("red", "ไม่มี suckle reflex — พิจารณา sepsis / hypoglycemia, tube feeding", "ไม่มี suckle");
+    else if (sk.suckle==="weak") add("yellow", "Suckle reflex อ่อน", "Suckle อ่อน");
+  }
+
+  // APGAR / NVR (latest within 48 h, while ≤ 7 d old)
+  const ap = [...logs].reverse().find(l=>l.apgar);
+  if (ap){
+    const a = apgarClass(ap.apgar.total, ageAt(p, ap.at), p.damSize); m.apgar = {...ap.apgar, at:ap.at, cls:a};
+    if (ap.at > now - 48*H){
+      if (a.lv==="red") add("red", `APGAR ${ap.apgar.total}/10 — ${a.t}: resuscitation, active warming, ประคับประคองหายใจ/ภูมิ/อาหาร`, "APGAR critical");
+      else if (a.lv==="yellow") add("yellow", `APGAR ${ap.apgar.total}/10 — ${a.t} (ประเมินซ้ำ)`, "APGAR moderate");
+    }
+  }
+  const nv = [...logs].reverse().find(l=>l.nvr);
+  if (nv){
+    const c = nvrClass(nv.nvr.total); m.nvr = {...nv.nvr, at:nv.at, cls:c};
+    if (nv.at > now - 48*H){
+      if (c.lv==="red") add("red", `NVR ${nv.nvr.total}/6 — weak vigor, ประเมินเพิ่ม`, "NVR weak");
+      else if (c.lv==="yellow") add("yellow", `NVR ${nv.nvr.total}/6 — moderate vigor`, "NVR moderate");
+    }
+  }
+  if (age!=null && age < 7.5*D && !ap && logs[0].at < now - 2*H) add("yellow", "ยังไม่มีบันทึก APGAR", "ไม่มี APGAR");
+
+  // 4. Urine / feces
+  const u12 = logs.filter(l=>l.at > now - 12*H && !l.apgar && !l.nvr);
+  const tracked12 = logs[0].at < now - 12*H;
+  if (tracked12 && u12.length && !u12.some(l=>l.urine==="yes")) add("yellow", "ไม่มีปัสสาวะใน 12 ชม. — กระตุ้นขับถ่าย/ประเมิน dehydration", "ไม่มีปัสสาวะ");
+  const lastU = [...logs].reverse().find(l=>l.urine==="yes");
+  if (lastU && lastU.urineColor==="dark" && lastU.at > now - D) add("yellow", "ปัสสาวะสีเข้ม — neonate ปกติปัสสาวะเจือจาง, สงสัย dehydration", "ปัสสาวะเข้ม");
+  const stools = logs.filter(l=>l.fecal!=null);
+  m.stools = stools;
+  if (stools.length){
+    const s = stools[stools.length-1]; m.fecal = s.fecal;
+    if (s.at > now - D){
+      if (s.fecal >= S.fecalRedMin) add("red", `อุจจาระ score ${s.fecal}/7 (${FS_DESC[s.fecal]}) — เสี่ยง dehydration`, "อุจจาระเหลว");
+      else if (s.fecal > S.fecalGreenMax || s.fecal < S.fecalGreenMin) add("yellow", `อุจจาระ score ${s.fecal}/7 (${FS_DESC[s.fecal]})`, "อุจจาระผิดปกติ");
+    }
+    const last3 = stools.slice(-3).map(x=>x.fecal);
+    if (last3.length===3 && last3[2]-last3[0] >= 2 && last3[1]>=last3[0]) add("yellow", `แนวโน้มอุจจาระเหลวขึ้น (${last3.join(" → ")})`, "อุจจาระเหลวขึ้น");
+    if (now - s.at > 48*H) add("yellow", "ไม่มีอุจจาระ > 48 ชม.", "ไม่มีอุจจาระ");
+  } else if (logs[0].at < now - 48*H) add("yellow", "ไม่มีบันทึกอุจจาระ > 48 ชม.", "ไม่มีอุจจาระ");
+
+  const level = worst(issues.map(i=>i.level).filter(l=>l!=="grey"));
+  issues.sort((a,b)=>LV[b.level]-LV[a.level]);
+  return {level, issues, m, logs};
+}
+
+/* ---------- formula calculator ---------- */
+function recipes(p, weight, ageMs){
+  if (!weight) return "";
+  const kcal = kcalPerKg(p)*weight/1000, fd = feedsPerDay(ageMs ?? 0), stom = S.stomachMlPer100g*weight/100;
+  const eMl = kcal/S.esbilacKcalPerMl, powTbsp = kcal/S.esbilacKcalPerTbspPowder, powMl = powTbsp*15;
+  const perFeed = eMl/fd.per;
+  let h = `<div class="kv" style="margin-top:6px">
+    <dt>พลังงานที่ต้องการ</dt><dd><span class="big">${r0(kcal)}</span> kcal/วัน <span class="muted small">(${kcalPerKg(p)} kcal/kg × ${r0(weight)} g)</span></dd>
+    <dt>จำนวนมื้อ</dt><dd>${fd.n} มื้อ/วัน (${fd.int})</dd>
+    <dt>ความจุกระเพาะ</dt><dd>≤ ${r1(stom)} mL/มื้อ <span class="muted small">(4 mL/100 g)</span></dd></div>
+  <div class="recipe"><div class="small muted">Esbilac (ผง 1 ส่วน : น้ำอุ่น 2 ส่วน โดยปริมาตร)</div>
+    ต่อวัน: ผง <b>${r1(powMl)} mL</b> (≈ ${r1(powMl/5)} ช้อนชา) + น้ำอุ่น <b>${r1(powMl*2)} mL</b> → นมผสม ≈ <b>${r0(eMl)} mL</b><br>
+    ต่อมื้อ (${fd.per} มื้อ): ≈ <b>${r1(perFeed)} mL</b>
+    ${perFeed > stom ? `<div class="small" style="color:var(--red)">⚠ เกินความจุกระเพาะ — เพิ่มจำนวนมื้อเป็น ≥ ${Math.ceil(eMl/stom)} มื้อ/วัน</div>`:""}
+    ${p.species==="cat" ? `<div class="small muted">Esbilac เป็นสูตรลูกสุนัข — สำหรับลูกแมวพิจารณาสูตรลูกแมว (เช่น KMR)</div>`:""}
+  </div>`;
+  const cTot = S.coloboostTotalMl;
+  if (S.coloboostKcalPer60){
+    const cMl = kcal/(S.coloboostKcalPer60/cTot);
+    h += `<div class="recipe"><div class="small muted">ColoBoost (1 ช้อนตวง + น้ำอุ่นจนครบ ${cTot} mL)</div>
+      ต่อวัน ≈ <b>${r0(cMl)} mL</b> = ${r1(cMl/cTot)} ช้อนตวง · ต่อมื้อ ≈ <b>${r1(cMl/fd.per)} mL</b></div>`;
+  } else {
+    h += `<div class="recipe"><div class="small muted">ColoBoost (1 ช้อนตวง + น้ำอุ่นจนครบ ${cTot} mL)</div>
+      ยังไม่ได้ใส่ค่า kcal ของ ColoBoost ในหน้าตั้งค่า จึงยังคำนวณปริมาณตามพลังงานไม่ได้</div>`;
+  }
+  if (ageMs!=null && ageMs < 24*H){
+    h += `<div class="recipe"><b>Colostrum window:</b> passive transfer ต้องได้ colostrum ≥ <b>${r1(1.3*weight/100)} mL</b> (1.3 mL/100 g) ภายใน 8 ชม.แรกหลังคลอด <span class="muted small">[Grundy]</span></div>`;
+  }
+  return h;
+}
+
+/* ---------- views ---------- */
+function setNav(){ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on", a.dataset.r===route || (a.dataset.r==="" && route==="") )); }
+
+function patientForm(p){
+  p = p || {species:"dog", sex:"", active:true};
+  const dobv = p.dob ? localInput(p.dob) : localInput(Date.now());
+  return `<form id="pform">
+    <div class="row"><div><label>HN *</label><input name="hn" required value="${esc(p.hn)}" ${p.id?"readonly":""} placeholder="เช่น 2611-0123"></div>
+    <div><label>ชื่อ / ลำดับลูก</label><input name="name" value="${esc(p.name)}" placeholder="เช่น ลูกตัวที่ 1 (ปลอกคอแดง)"></div></div>
+    <div class="row r3"><div><label>ชนิด</label><select name="species"><option value="dog" ${p.species!=="cat"?"selected":""}>ลูกสุนัข</option><option value="cat" ${p.species==="cat"?"selected":""}>ลูกแมว</option></select></div>
+    <div><label>เพศ</label><select name="sex"><option value="">–</option><option ${p.sex==="M"?"selected":""} value="M">ผู้</option><option ${p.sex==="F"?"selected":""} value="F">เมีย</option></select></div>
+    <div><label>คอก</label><input name="pen" value="${esc(p.pen)}" placeholder="เช่น N1" list="penlist"><datalist id="penlist">${[...new Set(patients.map(x=>x.pen).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join("")}</datalist></div></div>
+    <div class="row"><div><label>วัน-เวลาเกิด *</label><input type="datetime-local" name="dob" required value="${dobv}"></div>
+    <div><label>น้ำหนักแรกเกิด (g)</label><input type="number" step="0.1" name="birthWeight" value="${esc(p.birthWeight)}"></div></div>
+    <div class="row"><div><label>แม่ / เจ้าของ</label><input name="dam" value="${esc(p.dam)}"></div>
+    <div><label>ขนาดแม่ (ใช้แปลผล APGAR)</label><select name="damSize"><option value="">ไม่ระบุ (ใช้เกณฑ์ขนาดเล็ก)</option>${Object.entries(DAMSIZE).map(([k,v])=>`<option value="${k}" ${p.damSize===k?"selected":""}>${v}</option>`).join("")}</select></div></div>
+    <div class="row">
+    <div><label>สายพันธุ์ / สีขน / ตำหนิ</label><input name="marks" value="${esc(p.marks)}"></div><div></div></div>
+    <label>หมายเหตุ (เช่น C-section, APGAR แรกเกิด)</label><textarea name="note" rows="2">${esc(p.note)}</textarea>
+    <div class="actions"><button type="submit">${p.id?"บันทึกการแก้ไข":"รับเข้า ward"}</button>
+    ${p.id?`<a class="btn ghost" href="#hn-${esc(p.id)}">ยกเลิก</a>`:""}</div>
+  </form>`;
+}
+
+function viewAdd(){ return `<h1>รับผู้ป่วยเข้า nursery ward</h1><div class="card">${patientForm(null)}</div>`; }
+
+function logForm(p, e){
+  const lastInc = e.m.incTemp, age = ageAt(p, Date.now());
+  const tg = age!=null ? incubatorTarget(age) : null;
+  return `<form id="lform">
+    <div class="row"><div><label>เวลา</label><input type="datetime-local" name="at" value="${localInput(Date.now())}"></div>
+    <div><label>ผู้บันทึก (ชื่อย่อ)</label><input name="initials" maxlength="12" value="${esc(localGet("initials"))}"></div></div>
+    <fieldset><legend>1. อุณหภูมิ</legend><div class="row">
+      <div><label>ตู้กก (°C) ${tg?`<span class="chip">เป้า ${esc(tg.label)}</span>`:""}</label><input type="number" step="0.1" name="incTemp" inputmode="decimal" placeholder="${lastInc??""}"></div>
+      <div><label>Rectal (°C, ถ้าวัด)</label><input type="number" step="0.1" name="rectTemp" inputmode="decimal"></div></div></fieldset>
+    <fieldset><legend>2. น้ำหนัก</legend><label>น้ำหนัก (g)</label><input type="number" step="0.1" name="weight" inputmode="decimal" placeholder="${e.m.weight??""}"></fieldset>
+    <fieldset><legend>3. อาหาร</legend>
+      <div class="seg">${Object.entries(FEED).map(([k,v])=>`<label><input type="radio" name="feed" value="${k}">${v}</label>`).join("")}<label><input type="radio" name="feed" value="" checked>ไม่ได้ป้อนรอบนี้</label></div>
+      <div class="row" style="margin-top:6px"><div><label>ปริมาณ (mL)</label><input type="number" step="0.1" name="volume" inputmode="decimal" placeholder="${e.m.stomachMax?"≤ "+r1(e.m.stomachMax):""}"></div>
+      <div><label>Suckle reflex</label><select name="suckle"><option value="">–</option><option value="good">ดี</option><option value="weak">อ่อน</option><option value="none">ไม่มี</option></select></div></div>
+      <div class="seg" style="margin-top:6px"><label><input type="checkbox" name="tube">Tube feeding</label></div></fieldset>
+    <fieldset><legend>4. ขับถ่าย</legend>
+      <label>ปัสสาวะ</label><div class="seg"><label><input type="radio" name="urine" value="yes">มี</label><label><input type="radio" name="urine" value="no">ไม่มี</label><label><input type="radio" name="urine" value="" checked>ไม่ได้ประเมิน</label></div>
+      <label>สีปัสสาวะ</label><div class="seg"><label><input type="radio" name="urineColor" value="pale">ใส/เหลืองอ่อน</label><label><input type="radio" name="urineColor" value="yellow">เหลือง</label><label><input type="radio" name="urineColor" value="dark">เหลืองเข้ม</label></div>
+      <label>อุจจาระ score (1–7)</label><div class="seg fs-scale">${[1,2,3,4,5,6,7].map(i=>`<label><input type="radio" name="fecal" value="${i}" style="display:none"><b>${i}</b><small>${FS_DESC[i]}</small></label>`).join("")}</div>
+      <div class="seg" style="margin-top:6px"><label><input type="radio" name="fecal" value="" checked>ไม่มีอุจจาระ/ไม่ได้ประเมิน</label></div>
+      <label>สีอุจจาระ / ลักษณะ</label><input name="stoolNote" placeholder="เช่น เหลือง, เขียว, มีมูก, มีเลือด"></fieldset>
+    <label>หมายเหตุ / การรักษา</label><textarea name="note" rows="2"></textarea>
+    <div class="actions"><button type="submit">บันทึก</button></div>
+  </form>`;
+}
+
+function apgarForm(p){
+  const sel = (arr, pre) => arr.map(x=>`<div><label>${x.t}</label><select name="${pre}_${x.k}" data-sum="${pre}"><option value="">–</option>${x.o.map((o,i)=>`<option value="${i}">${i} · ${o}</option>`).join("")}</select></div>`).join("");
+  return `<form id="aform">
+    <div class="row"><div><label>เวลาประเมิน</label><input type="datetime-local" name="at" value="${localInput(Date.now())}"></div>
+    <div><label>ผู้ประเมิน</label><input name="initials" maxlength="12" value="${esc(localGet("initials"))}"></div></div>
+    <fieldset><legend>APGAR (0–2 ต่อข้อ) <span id="apsum" class="pill grey">–/10</span></legend><div class="row r3">${sel(APGAR,"ap")}</div></fieldset>
+    <fieldset><legend>NVR — neonatal viability reflex (ไม่บังคับ) <span id="nvsum" class="pill grey">–/6</span></legend><div class="row r3">${sel(NVR,"nv")}</div></fieldset>
+    <div class="small muted">แนะนำ: แรกเกิด/หลัง resuscitation, 24 ชม., 7 วัน และซ้ำหลังให้การรักษา · ขนาดแม่: ${p.damSize?DAMSIZE[p.damSize]:"ไม่ระบุ (ใช้เกณฑ์เล็ก)"}${p.species==="cat"?" · เกณฑ์มาจากลูกสุนัข":""}</div>
+    <div class="actions"><button type="submit">บันทึก APGAR</button></div></form>`;
+}
+function apgarSummary(p, logs){
+  const rows = logs.filter(l=>l.apgar||l.nvr).reverse();
+  if (!rows.length) return `<div class="muted small">ยังไม่มีบันทึก</div>`;
+  return `<div class="tablewrap"><table><thead><tr><th>เวลา</th><th>อายุ</th><th>APGAR</th><th>HR/RR/RI/Mo/MM</th><th>NVR</th><th></th></tr></thead><tbody>${rows.map(l=>{
+    const age = ageAt(p,l.at); const a = l.apgar ? apgarClass(l.apgar.total, age, p.damSize) : null; const n = l.nvr ? nvrClass(l.nvr.total) : null;
+    return `<tr><td class="mono">${fmtDT(l.at)}</td><td>${fmtAge(age)}</td>
+      <td>${a?`<span class="pill ${a.lv}">${l.apgar.total}/10 ${a.t}</span>`:""}</td>
+      <td class="mono">${l.apgar?[l.apgar.hr,l.apgar.rr,l.apgar.ri,l.apgar.mo,l.apgar.mm].join("/"):""}</td>
+      <td>${n?`<span class="pill ${n.lv}">${l.nvr.total}/6</span>`:""}</td>
+      <td>${canWrite?`<button class="tiny ghost" data-del="${esc(l.id)}">ลบ</button>`:""}</td></tr>`;}).join("")}</tbody></table></div>`;
+}
+
+function weightChart(p, logs){
+  const pts = logs.filter(l=>l.weight!=null).map(l=>({t:l.at, w:l.weight}));
+  const bw = num(p.birthWeight);
+  if (bw && p.dob) pts.unshift({t:p.dob, w:bw, birth:true});
+  if (pts.length < 2) return `<div class="muted small">ต้องมีอย่างน้อย 2 จุดเพื่อแสดงกราฟ</div>`;
+  const W=640,Hh=200,pl=44,pr=12,pt=12,pb=26;
+  const t0=pts[0].t, t1=Math.max(pts[pts.length-1].t, t0+D);
+  const base = pts[0].w;
+  // expected 5% and 10%/day curves from first point
+  const exp = r => t => base*Math.pow(1+r,(t-t0)/D);
+  const ws = pts.map(p=>p.w).concat([exp(.10)(t1), exp(.0)(t1)]);
+  const lo=Math.min(...ws)*.95, hi=Math.max(...ws)*1.03;
+  const x=t=>pl+(t-t0)/(t1-t0)*(W-pl-pr), y=w=>pt+(hi-w)/(hi-lo)*(Hh-pt-pb);
+  const curve = f => Array.from({length:30},(_,i)=>{const t=t0+(t1-t0)*i/29;return `${x(t).toFixed(1)},${y(f(t)).toFixed(1)}`;}).join(" ");
+  const band = curve(exp(.05)) + " " + Array.from({length:30},(_,i)=>{const t=t1-(t1-t0)*i/29;return `${x(t).toFixed(1)},${y(exp(.10)(t)).toFixed(1)}`;}).join(" ");
+  let ticks=""; for(let i=0;i<=4;i++){const w=lo+(hi-lo)*i/4; ticks+=`<line x1="${pl}" x2="${W-pr}" y1="${y(w)}" y2="${y(w)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(w)+4}" font-size="11" text-anchor="end" fill="var(--muted)">${r0(w)}</text>`;}
+  const days = Math.ceil((t1-t0)/D); let xt="";
+  for(let d=0; d<=days; d+=Math.max(1,Math.ceil(days/8))){ const t=t0+d*D; if(t>t1)break; xt+=`<text x="${x(t)}" y="${Hh-8}" font-size="11" text-anchor="middle" fill="var(--muted)">D+${d}</text>`; }
+  const line = pts.map(p=>`${x(p.t).toFixed(1)},${y(p.w).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="กราฟน้ำหนัก">
+    ${ticks}${xt}
+    <polygon points="${band}" fill="var(--green)" opacity=".12"/>
+    <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+    ${pts.map(p=>`<circle cx="${x(p.t)}" cy="${y(p.w)}" r="3.5" fill="${p.birth?"var(--card)":"var(--accent)"}" stroke="var(--accent)" stroke-width="1.5"><${"tit"+"le"}>${fmtDT(p.t)}: ${p.w} g</${"tit"+"le"}></circle>`).join("")}
+  </svg><div class="small muted">แถบเขียว = เป้า +5–10%/วัน จากจุดแรก (Grundy) · วงกลมขาว = น้ำหนักแรกเกิด</div>`;
+}
+
+function fecalChart(stools){
+  if (!stools.length) return `<div class="muted small">ยังไม่มีบันทึกอุจจาระ</div>`;
+  const s = stools.slice(-30);
+  const W=640,Hh=150,pl=24,pr=10,pt=8,pb=20;
+  const x=i=>pl+(s.length===1?0.5:i/(s.length-1))*(W-pl-pr), y=v=>pt+(7-v)/6*(Hh-pt-pb);
+  const bandY = (a,b,c)=>`<rect x="${pl}" width="${W-pl-pr}" y="${y(b+.5)}" height="${y(a-.5)-y(b+.5)}" fill="var(--${c})" opacity=".12"/>`;
+  let g = bandY(S.fecalGreenMin,S.fecalGreenMax,"green") + bandY(S.fecalRedMin,7,"red");
+  for(let v=1;v<=7;v++) g+=`<text x="${pl-8}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="var(--muted)">${v}</text>`;
+  const line = s.map((p,i)=>`${x(i)},${y(p.fecal)}`).join(" ");
+  const col = v => v>=S.fecalRedMin?"var(--red)":(v>S.fecalGreenMax||v<S.fecalGreenMin)?"var(--yellow)":"var(--green)";
+  return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="เทรนด์อุจจาระ">${g}
+    <polyline points="${line}" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+    ${s.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.fecal)}" r="4.5" fill="${col(p.fecal)}"><${"tit"+"le"}>${fmtDT(p.at)}: ${p.fecal}/7</${"tit"+"le"}></circle>`).join("")}
+    <text x="${pl}" y="${Hh-4}" font-size="10" fill="var(--muted)">${fmtDT(s[0].at)}</text><text x="${W-pr}" y="${Hh-4}" font-size="10" text-anchor="end" fill="var(--muted)">${fmtDT(s[s.length-1].at)}</text>
+  </svg><div class="small muted">score 1–7 · เขียว ${S.fecalGreenMin}–${S.fecalGreenMax} · แดง ≥ ${S.fecalRedMin} (ปรับได้ในตั้งค่า)</div>`;
+}
+
+/* ---------- collapsible sections ---------- */
+const secState = {};
+function secOf(cat){
+  if (!cat) return "other";
+  if (/น้ำหนัก/.test(cat)) return "weight";
+  if (/ป้อน|พลังงาน|kcal|การกิน|uckle/.test(cat)) return "feed";
+  if (/อุจจาระ|ปัสสาวะ/.test(cat)) return "excreta";
+  if (/ตู้กก|Hypothermia|Rectal/.test(cat)) return "temp";
+  if (/APGAR|NVR/.test(cat)) return "apgar";
+  return "other";
+}
+function secLevel(e, key){ const l = e.issues.filter(i=>secOf(i.cat)===key).map(i=>i.level); return l.length ? worst(l) : (e.level==="grey" ? "grey" : "green"); }
+function sec(id, key, title, level, val, body, defOpen){
+  const k = id+":"+key; const open = secState[k] ?? defOpen ?? (level==="red"||level==="yellow");
+  return `<details class="sec ${level||""}" data-key="${esc(k)}" ${open?"open":""}><summary><span class="sdot ${level||"info"}"></span><span class="t">${title}</span><span class="v">${val||""}</span></summary><div class="body">${body}</div></details>`;
+}
+const tile = (k, n, s, lv) => `<div class="tile ${lv||""}"><div class="k">${k}</div><div class="n">${n}</div>${s?`<div class="s">${s}</div>`:""}</div>`;
+const meter = (pct, lv) => `<div class="meter ${lv||""}"><i style="width:${Math.max(0,Math.min(100,pct||0)).toFixed(0)}%"></i></div>`;
+const pctLv = r => r==null ? "" : r < .5 ? "red" : r < .8 ? "yellow" : "green";
+const fecLv = v => v==null ? "" : v >= S.fecalRedMin ? "red" : (v > S.fecalGreenMax || v < S.fecalGreenMin) ? "yellow" : "green";
+const wLv = m => m.pct24==null ? "" : m.pctVsBirth ? (m.pct24 < -4 ? "red" : m.pct24 < 0 ? "yellow" : "green") : (m.pct24 < 0 ? "red" : m.pct24 < 5 ? "yellow" : "green");
+const sgn = v => (v>=0?"+":"")+r1(v);
+function issueList(list){ return `<ul class="ilist">${list.map(i=>`<li><span class="sdot ${i.level}"></span><span>${esc(i.text)}</span></li>`).join("")}</ul>`; }
+
+function viewDashboard(){
+  const active = patients.filter(p=>p.active!==false);
+  if (!active.length) return `<h1>แดชบอร์ด</h1><div class="card empty">ยังไม่มีผู้ป่วยใน nursery ward<br><br><a class="btn" href="#add">+ รับผู้ป่วยรายแรก</a></div>`;
+  const ev = active.map(p=>({p, e:evaluate(p, recentLogs)}));
+  const cnt = {red:0,yellow:0,green:0,grey:0}; ev.forEach(x=>cnt[x.e.level]++);
+  const pens = {}; ev.forEach(x=>{ (pens[x.p.pen || "ไม่ระบุ"] ||= []).push(x); });
+  const penKeys = Object.keys(pens).sort((a,b)=> Math.max(...pens[b].map(x=>LV[x.e.level])) - Math.max(...pens[a].map(x=>LV[x.e.level])) || a.localeCompare(b,"th"));
+  let h = `<div class="tiles" style="margin-bottom:12px">
+    ${tile("แดง", cnt.red, "ต้องดูทันที", cnt.red?"red":"")}${tile("เหลือง", cnt.yellow, "เฝ้าระวัง", cnt.yellow?"yellow":"")}
+    ${tile("เขียว", cnt.green, "ปกติ", "green")}${tile("ทั้งหมด", active.length, penKeys.length+" คอก")}</div>`;
+  const alerts = ev.filter(x=>x.e.level==="red"||x.e.level==="yellow").sort((a,b)=>LV[b.e.level]-LV[a.e.level]);
+  if (alerts.length){
+    const body = alerts.map(({p,e})=>`<a class="prow2" href="#hn-${esc(p.id)}" style="grid-template-columns:auto 1fr"><span class="sdot ${e.level}"></span><span class="nm">${esc(p.name||"—")} <span class="mono mini">${esc(p.hn)} · ${esc(p.pen||"–")}</span></span>
+      <div class="meta">${issueList(e.issues.filter(i=>i.level==="red"||i.level==="yellow"))}</div></a>`).join("");
+    h += sec("dash","alerts","Alert", alerts.some(x=>x.e.level==="red")?"red":"yellow", `${alerts.length} ตัว`, body, true);
+  }
+  for (const k of penKeys){
+    const list = pens[k].sort((a,b)=>LV[b.e.level]-LV[a.e.level] || String(a.p.name).localeCompare(String(b.p.name),"th"));
+    const pc = {red:0,yellow:0}; list.forEach(x=>{ if(pc[x.e.level]!=null) pc[x.e.level]++; });
+    const lv = worst(list.map(x=>x.e.level).filter(l=>l!=="grey"));
+    const probs = {}; list.forEach(x=>x.e.issues.forEach(i=>{ if(i.level==="red"||i.level==="yellow"){ const t=i.cat||"อื่นๆ"; probs[t]=(probs[t]||0)+1; } }));
+    const probTxt = Object.entries(probs).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([t,n])=>`${esc(t)} (${n})`).join(" · ");
+    const rows = list.map(({p,e})=>{
+      const m = e.m; const kr = (m.kcal24!=null && m.kcalTarget && !m.dam24) ? m.kcal24/m.kcalTarget : null; const fl = fecLv(m.fecal), wl = wLv(m);
+      const cls = lv => lv==="red"?"bad":lv==="yellow"?"warn":"";
+      return `<a class="prow2" href="#hn-${esc(p.id)}"><span class="sdot ${e.level}"></span><span class="nm">${esc(p.name||"—")} <span class="mono mini">${esc(p.hn)}</span></span><span class="mini">${fmtAge(m.age)}</span>
+        <div class="meta">นน. <b>${m.weight!=null?r0(m.weight)+" g":"–"}</b>${m.pct24!=null?` <span class="${cls(wl)}">${sgn(m.pct24)}%</span>`:""}
+        · นม ${kr!=null?`<b class="${cls(pctLv(kr))}">${r0(kr*100)}%</b>`:m.dam24?"<b>นมแม่</b>":"–"}
+        · อุจจาระ ${m.fecal!=null?`<b class="${cls(fl)}">${m.fecal}/7</b>`:"–"}
+        · ตู้ ${m.incTemp!=null?m.incTemp+"°":"–"}</div></a>`;
+    }).join("");
+    h += sec("dash","pen-"+k, `คอก ${esc(k)}`, lv, `${list.length} ตัว${pc.red?` · แดง ${pc.red}`:""}${pc.yellow?` · เหลือง ${pc.yellow}`:""}`,
+      (probTxt?`<div class="mini" style="margin-bottom:4px">ปัญหาในคอก: ${probTxt}</div>`:"") + rows, true);
+  }
+  const dis = patients.filter(p=>p.active===false);
+  if (dis.length) h += sec("dash","dis","จำหน่ายแล้ว","grey",`${dis.length} ตัว`, dis.map(p=>`<a class="prow2" href="#hn-${esc(p.id)}"><span class="sdot grey"></span><span class="nm">${esc(p.name||"—")} <span class="mono mini">${esc(p.hn)}</span></span><span></span></a>`).join(""), false);
+  return h;
+}
+
+function viewPatient(id, editMode){
+  const p = patients.find(x=>x.id===id);
+  if (!p) return `<div class="card empty">ไม่พบ HN นี้ในระบบ (${esc(id)})<br><br><a class="btn" href="#add">รับผู้ป่วยใหม่</a></div>`;
+  if (editMode) return `<h1>แก้ไขข้อมูล HN ${esc(p.hn)}</h1><div class="card">${patientForm(p)}</div>`;
+  const logs = patLogs.pid===id ? patLogs.logs : recentLogs.filter(l=>l.pid===id);
+  const e = evaluate(p, logs); const m = e.m, age = m.age;
+  const iss = k => e.issues.filter(i=>secOf(i.cat)===k && (i.level==="red"||i.level==="yellow"));
+  const issBox = k => { const l = iss(k); return l.length ? `<div style="margin-bottom:10px">${issueList(l)}</div>` : ""; };
+  const act = p.active!==false && !window.READONLY;
+  let h = `<div class="phead"><h1>${p.species==="cat"?"🐱":"🐶"} ${esc(p.name||"—")}</h1><span class="pill ${e.level}">${LVTXT[e.level]}</span></div>
+  <div class="mini" style="margin:-6px 0 8px">HN <span class="mono">${esc(p.hn)}</span> · คอก ${esc(p.pen||"–")} · อายุ ${fmtAge(age)} · BW ${p.birthWeight?esc(p.birthWeight)+" g":"–"}</div>
+  <div class="toolbar">${act?`<button id="openrec">+ บันทึกรอบนี้</button><button class="ghost" id="openap">+ APGAR</button>`:""}<a class="btn ghost" href="#">← แดชบอร์ด</a></div>`;
+
+  if (act) h += sec(id,"rec","บันทึกรอบนี้","", "อุณหภูมิ · น้ำหนัก · นม · ขับถ่าย", logForm(p,e), false);
+
+  // weight
+  const wl = secLevel(e,"weight");
+  let wb = issBox("weight") + `<div class="tiles">
+    ${tile("น้ำหนักล่าสุด", m.weight!=null?r0(m.weight)+" g":"–", m.weightAt?fmtDT(m.weightAt):"")}
+    ${tile(m.pctVsBirth?"เทียบแรกเกิด":"เปลี่ยนแปลง / 24 ชม.", m.pct24!=null?sgn(m.pct24)+"%":"–", m.pctVsBirth?"วันแรก: ห้ามลด > 4%":"เกณฑ์ +5 ถึง +10%", wLv(m))}
+    ${tile("ควรเป็นวันนี้", m.expLo!=null?(m.expFirstDay?"≥ "+r0(m.expLo):r0(m.expLo)+"–"+r0(m.expHi))+" g":"–", m.expFirstDay?"BW − 4%":m.refW?`จาก ${r0(m.refW)} g เมื่อ ${fmtDT(m.refAt)}`:"")}
+    ${tile("เป้า 24 ชม.ถัดไป", m.weight!=null?r0(m.nextLo)+"–"+r0(m.nextHi)+" g":"–", "+5–10%")}
+  </div>`;
+  if (m.dblTarget && m.weight!=null){ const r = m.weight/m.dblTarget; const late = m.wAge >= 10*D;
+    wb += `<div class="mini">2 เท่าน้ำหนักแรกเกิด (ควรถึงใน 7–10 วัน): ${r0(m.weight)} / ${r0(m.dblTarget)} g (${r0(r*100)}%)</div>${meter(r*100, r>=1?"":late?"yellow":"")}`; }
+  wb += `<div style="margin-top:10px">${weightChart(p, e.logs)}</div>`;
+  h += sec(id,"weight","น้ำหนัก", wl, m.weight!=null?`${r0(m.weight)} g${m.pct24!=null?` · ${sgn(m.pct24)}%`:""}`:"ยังไม่ชั่ง", wb);
+
+  // feeding
+  const fl = secLevel(e,"feed"); const fpd = age!=null ? feedsPerDay(age) : null;
+  const kr = (m.kcal24!=null && m.kcalTarget) ? m.kcal24/m.kcalTarget : null;
+  const foodName = m.food ? FEED[m.food] : "–";
+  let fb = issBox("feed") + `<div class="tiles">
+    ${tile("อาหารที่กินอยู่", esc(foodName), m.foodKcalMl?r1(m.foodKcalMl*100)/100+" kcal/mL":m.food==="dam"?"วัดปริมาณไม่ได้":m.food==="coloboost"?"ยังไม่ใส่ kcal (ตั้งค่า)":"")}
+    ${tile("พลังงานที่ต้องการ", m.kcalTarget?r0(m.kcalTarget)+" kcal":"–", `${kcalPerKg(p)} kcal/kg/วัน`)}
+    ${tile("นมที่ต้องการ / วัน", m.mlTarget?r0(m.mlTarget)+" mL":"–", m.mlPerFeed?`${r1(m.mlPerFeed)} mL × ${m.feedsPlan} มื้อ`:fpd?`${fpd.n} มื้อ (${fpd.int})`:"")}
+    ${tile("ความจุกระเพาะ", m.stomachMax?"≤ "+r1(m.stomachMax)+" mL":"–", "ต่อมื้อ (4 mL/100 g)")}
+  </div>`;
+  if (m.ml24!=null){
+    fb += `<div style="margin:4px 0 2px;display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>กินได้ใน 24 ชม. <b>${r1(m.ml24)} mL</b> · <b>${r0(m.kcal24)} kcal</b> (${m.feeds24} มื้อ)</span><span class="mono">${kr!=null?r0(kr*100)+"%":"–"}</span></div>${meter(kr!=null?kr*100:0, m.dam24?"":pctLv(kr))}
+      <div class="mini" style="margin-top:4px">${m.dam24?"กินนมแม่ร่วมด้วย — ใช้น้ำหนักเป็นตัวประเมินหลัก":"เกณฑ์: < 80% = เหลือง · < 50% = แดง"}</div>`;
+  } else if (m.dam24) fb += `<div class="mini">กินนมแม่อย่างเดียวใน 24 ชม. — ประเมินจากน้ำหนัก</div>`;
+  fb += `<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--accent);font-weight:600;font-size:14px">วิธีผสมนม</summary>${recipes(p, m.weight ?? num(p.birthWeight), age)}</details>`;
+  h += sec(id,"feed","นม & พลังงาน", fl, m.ml24!=null?`${esc(foodName)} · ${r1(m.ml24)}${m.mlTarget?"/"+r0(m.mlTarget):""} mL · ${kr!=null?r0(kr*100)+"%":"–"}`:esc(foodName), fb);
+
+  // excreta
+  const xl = secLevel(e,"excreta");
+  const lastU = [...e.logs].reverse().find(l=>l.urine);
+  let xb = issBox("excreta") + `<div class="tiles">
+    ${tile("อุจจาระล่าสุด", m.fecal!=null?m.fecal+"/7":"–", m.fecal!=null?FS_DESC[m.fecal]:"", fecLv(m.fecal))}
+    ${tile("ปัสสาวะล่าสุด", lastU?(lastU.urine==="yes"?"มี":"ไม่มี"):"–", lastU?`${lastU.urineColor==="dark"?"สีเข้ม · ":""}${fmtDT(lastU.at)}`:"", lastU&&(lastU.urine==="no"||lastU.urineColor==="dark")?"yellow":"")}
+  </div>
+  <div class="fs-legend">${[1,2,3,4,5,6,7].map(i=>`<div class="${fecLv(i)[0]} ${m.fecal===i?"cur":""}"><b>${i}</b>${FS_DESC[i]}</div>`).join("")}</div>
+  <div style="margin-top:10px">${fecalChart(m.stools||[])}</div>`;
+  h += sec(id,"excreta","ขับถ่าย", xl, `อุจจาระ ${m.fecal!=null?m.fecal+"/7":"–"} · ปัสสาวะ ${lastU?(lastU.urine==="yes"?(lastU.urineColor==="dark"?"เข้ม":"ปกติ"):"ไม่มี"):"–"}`, xb);
+
+  // temperature
+  const tl = secLevel(e,"temp"); const tg = age!=null ? incubatorTarget(age) : null;
+  h += sec(id,"temp","อุณหภูมิ", tl, `ตู้ ${m.incTemp!=null?m.incTemp+" °C":"–"}${tg&&tg.lo!=null?` (เป้า ${tg.lo===tg.hi?tg.lo:tg.lo+"–"+tg.hi})`:""}`,
+    issBox("temp") + `<div class="tiles">${tile("ตู้กก", m.incTemp!=null?m.incTemp+" °C":"–", tg?"เป้า "+esc(tg.label):"")}${tile("Rectal", m.rectTemp!=null?m.rectTemp+" °C":"–", age!=null?"ปกติ "+esc(rectalTarget(age).label):"")}</div>`);
+
+  // APGAR
+  const al = secLevel(e,"apgar");
+  h += sec(id,"apgar","APGAR / NVR", al, m.apgar?`${m.apgar.total}/10 ${esc(m.apgar.cls.t)}${m.nvr?` · NVR ${m.nvr.total}/6`:""}`:"ยังไม่ประเมิน",
+    issBox("apgar") + apgarSummary(p, e.logs) + (act?`<details style="margin-top:10px" id="apdet"><summary style="cursor:pointer;color:var(--accent);font-weight:600;font-size:14px">+ ประเมิน APGAR / NVR</summary>${apgarForm(p)}</details>`:""));
+
+  const other = e.issues.filter(i=>secOf(i.cat)==="other" && i.level!=="grey");
+  if (other.length) h = h.replace('<div class="toolbar">', `<div class="notice warn small" style="margin-bottom:8px">${other.map(i=>esc(i.text)).join(" · ")}</div><div class="toolbar">`);
+
+  h += sec(id,"hist","ประวัติบันทึก","", `${e.logs.length} รายการ`, logTable(e.logs), false);
+  h += sec(id,"info","ข้อมูลผู้ป่วย & จัดการ","", "", `<dl class="kv">
+      <dt>เกิด</dt><dd>${p.dob?fmtDT(p.dob):"–"}</dd><dt>เพศ</dt><dd>${p.sex==="M"?"ผู้":p.sex==="F"?"เมีย":"–"}</dd>
+      <dt>แม่ / เจ้าของ</dt><dd>${esc(p.dam||"–")}</dd><dt>ขนาดแม่</dt><dd>${p.damSize?DAMSIZE[p.damSize]:"–"}</dd>
+      <dt>สายพันธุ์/ตำหนิ</dt><dd>${esc(p.marks||"–")}</dd><dt>หมายเหตุ</dt><dd>${esc(p.note||"–")}</dd></dl>
+    <div class="actions">${window.READONLY?"":`<a class="btn ghost" href="#edit-${esc(p.id)}">แก้ไขข้อมูล</a>`}<button class="ghost" id="qrone">QR ของ HN นี้</button>
+    ${window.READONLY?"":act?`<button class="danger" id="discharge">จำหน่าย</button>`:`<button class="ghost" id="readmit">รับกลับเข้า ward</button>`}
+    ${canWrite?`<button class="danger" id="delpat">ลบผู้ป่วย</button>`:""}</div><div id="qronebox" style="margin-top:10px"></div>`, false);
+  return h;
+}
+
+function logTable(logs){
+  if (!logs.length) return `<div class="muted small">ยังไม่มีบันทึก</div>`;
+  const rows = [...logs].filter(l=>!(l.apgar||l.nvr) || l.weight!=null || l.feed).reverse().map(l=>`<tr>
+    <td class="mono">${fmtDT(l.at)}</td><td>${l.incTemp??""}</td><td>${l.rectTemp??""}</td><td>${l.weight??""}</td>
+    <td>${l.feed?esc(FEED[l.feed]||l.feed)+(l.volume!=null?" "+l.volume+" mL":"")+(l.tube?" (tube)":""):""}${l.suckle?` <span class="muted">suckle:${l.suckle==="good"?"ดี":l.suckle==="weak"?"อ่อน":"ไม่มี"}</span>`:""}</td>
+    <td>${l.urine==="yes"?"มี"+(l.urineColor==="dark"?" (เข้ม)":""):l.urine==="no"?"ไม่มี":""}</td>
+    <td>${l.fecal??""}${l.stoolNote?" "+esc(l.stoolNote):""}</td>
+    <td>${esc(l.note||"")}</td><td class="muted">${esc(l.initials||"")}</td>
+    <td>${canWrite?`<button class="tiny ghost" data-del="${esc(l.id)}">ลบ</button>`:""}</td></tr>`).join("");
+  return `<div class="tablewrap"><table><thead><tr><th>เวลา</th><th>ตู้ °C</th><th>Rect °C</th><th>นน. g</th><th>อาหาร</th><th>ปัสสาวะ</th><th>อุจจาระ</th><th>หมายเหตุ</th><th>ผู้บันทึก</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function qrUrl(p){ let b = location.href.split("#")[0]; if (!/^https?:/.test(b) || /claude|usercontent|anthropic/.test(location.host)) b = "https://claude.ai/artifact/Bdx92mQsqRrv6aJeC5bRe6"; return `${b}#hn-${p.id}`; }
+function qrCard(p){
+  const id = "qr_"+p.id;
+  return `<div class="qrcard"><div id="${esc(id)}"></div><div class="hn">HN ${esc(p.hn)}</div><div style="font-size:13px">${esc(p.name||"")}</div><div style="font-size:12px;color:#666">คอก ${esc(p.pen||"–")}</div></div>`;
+}
+function drawQRs(list){
+  if (typeof QRCode === "undefined") return;
+  list.forEach(p=>{ const el = document.getElementById("qr_"+p.id); const u = qrUrl(p); if (el && u){ el.innerHTML=""; new QRCode(el, {text:u, width:300, height:300, correctLevel: QRCode.CorrectLevel.M}); }});
+}
+function viewQR(){
+  const active = patients.filter(p=>p.active!==false);
+  let h = `<h1>QR code ราย HN</h1>`;
+  if (!S.baseUrl && !EXEC_URL) h += `<div class="notice warn">ยังไม่รู้ลิงก์ของเว็บ — ไปที่ <a href="#settings">ตั้งค่า</a> แล้ววางลิงก์ Web app</div>`;
+  if (typeof QRCode === "undefined") h += `<div class="notice err">โหลดตัวสร้าง QR ไม่สำเร็จ — ลองรีเฟรชหน้า</div>`;
+  h += `<div class="notice info small">สแกนแล้วจะเปิดหน้าของ HN นั้นโดยตรง · กดค้างที่รูป QR เพื่อบันทึกภาพ หรือแคปหน้าจอไปพิมพ์ติดตู้/คอก · ตัวอย่าง: สแกนแล้วเปิดหน้าตัวอย่างของ HN นั้น</div>`;
+  if (!active.length) return h + `<div class="card empty">ยังไม่มีผู้ป่วย</div>`;
+  h += `<div class="qrgrid">${active.map(qrCard).join("")}</div>`;
+  return h;
+}
+
+function viewSettings(){
+  const f = (k,label,step="0.1",hint="") => `<div><label>${label}</label><input type="number" step="${step}" name="${k}" value="${S[k]??""}">${hint?`<div class="small muted">${hint}</div>`:""}</div>`;
+  return `<h1>ตั้งค่า</h1><form id="sform" class="card">
+    <h2>ลิงก์ของหน้านี้ (ใช้สร้าง QR)</h2>
+    <input name="baseUrl" value="${esc(S.baseUrl)}" placeholder="ปล่อยว่าง = ใช้ลิงก์ Web app อัตโนมัติ (https://script.google.com/macros/s/.../exec)">
+    <h2 style="margin-top:16px">พลังงาน</h2><div class="row">
+      ${f("kcalPerKgDog","kcal/kg/วัน — ลูกสุนัข","1","Grundy: 200 kcal/kg ถึงอายุ 4 สัปดาห์")}
+      ${f("kcalPerKgCat","kcal/kg/วัน — ลูกแมว","1","วารสารทั้ง 3 เป็นข้อมูลในสุนัข — ปรับตามสูตรที่ใช้")}
+      ${f("stomachMlPer100g","ความจุกระเพาะ mL/100 g","0.1","Grundy: 4 mL/100 g")}
+      ${f("staleHours","แจ้งเตือนเมื่อไม่มีบันทึกนานกว่า (ชม.)","1")}</div>
+    <h2 style="margin-top:16px">นม</h2><div class="row">
+      ${f("esbilacKcalPerTbspPowder","Esbilac kcal/ช้อนโต๊ะผง","0.1","ฉลาก: 31.6")}
+      ${f("esbilacKcalPerMl","Esbilac kcal/mL หลังผสม 1:2","0.01","ฉลาก: 13.2 kcal/15 mL = 0.88")}
+      ${f("coloboostTotalMl","ColoBoost ปริมาตรหลังผสม 1 ช้อนตวง (mL)","1","ฉลาก Amcovet: 60 mL")}
+      ${f("coloboostKcalPer60","ColoBoost kcal ต่อ 1 ช้อนตวง (ทั้งขวด)","0.1","ไม่มีเผยแพร่ออนไลน์ — กรอกจากฉลาก/ผู้แทนจำหน่าย")}</div>
+    <h2 style="margin-top:16px">เกณฑ์ fecal score (1–7)</h2><div class="row r3">
+      ${f("fecalGreenMin","เขียวตั้งแต่","1")}${f("fecalGreenMax","เขียวถึง","1")}${f("fecalRedMin","แดงตั้งแต่","1")}</div>
+    <div class="actions"><button type="submit" ${canWrite?"":"disabled"}>บันทึกการตั้งค่า</button><button type="button" class="ghost" id="sreset">คืนค่าเริ่มต้น</button></div>
+  </form>`;
+}
+
+function viewRef(){
+  return `<h1>เกณฑ์อ้างอิงที่ใช้ในระบบ</h1>
+  <div class="card ref"><h2>อุณหภูมิตู้กก (ambient)</h2>
+    <table><tr><th>อายุ</th><th>อุณหภูมิ</th></tr><tr><td>0–7 วัน</td><td>29.4–32.2 °C (85–90 °F)</td></tr><tr><td>8–14 วัน</td><td>26.6 °C (80 °F)</td></tr><tr><td>15–21 วัน</td><td>26.6 °C</td></tr><tr><td>22–28 วัน</td><td>26.6 °C</td></tr></table>
+    <p class="small muted">Grundy 2023 Table 3 (ดัดแปลงจาก Monson 1987, Orphan rearing of puppies and kittens) · ระบบให้ ±1 °C เป็นเขียวสำหรับ 26.6 °C; ห่างเกิน 2 °C = แดง · วัดอุณหภูมิที่ระดับตัวลูกสัตว์ ควรมี temperature gradient ให้ลูกเลือกย้ายที่ได้ และระวัง overheating ในตู้ปิด [G, DC]</p></div>
+  <div class="card ref"><h2>Rectal temperature (ถ้าวัด)</h2>
+    <table><tr><th>อายุ</th><th>ปกติ</th></tr><tr><td>0–24 ชม.</td><td>34.4–36.0 °C</td></tr><tr><td>1 สัปดาห์</td><td>36.1–37.2 °C</td></tr><tr><td>2 สัปดาห์</td><td>36.4–37.1 °C</td></tr><tr><td>4 สัปดาห์</td><td>37.2–38.1 °C</td></tr></table>
+    <p class="small muted">Grundy Table 4 · &lt; 34.4 °C เกิด ileus เพิ่มความเสี่ยง aspiration pneumonia → แดง, อุ่นตัวก่อนป้อนนม</p></div>
+  <div class="card ref"><h2>น้ำหนัก</h2><ul>
+    <li>น้ำหนักลด &gt; 4% ของน้ำหนักแรกเกิดใน 24 ชม.แรก = risk factor ต่อการตาย → <span class="pill red">แดง</span> (ลด 0–4% → เหลือง)</li>
+    <li>หลัง 24 ชม.: คาดหวังน้ำหนักขึ้น 5–10%/วัน · ขึ้น &lt; 5% → <span class="pill yellow">เหลือง</span> · ลดลง → <span class="pill red">แดง</span></li>
+    <li>น้ำหนักควรเป็น 2 เท่าของแรกเกิดภายใน 7–10 วัน → อายุ ≥ 10 วันยังไม่ถึง = เหลือง</li>
+    <li>% ใน 24 ชม. คำนวณจากบันทึกที่ใกล้ 24 ชม.ก่อนหน้าที่สุด (ช่วง 12–36 ชม.) แล้วปรับเป็นต่อ 24 ชม.</li>
+    <li>ชั่งน้ำหนักทุกวันอย่างน้อย 10 วันแรก; ถ้าหลายตัวในคอกโตไม่ดี ให้ประเมินน้ำนมแม่ [G]</li></ul></div>
+  <div class="card ref"><h2>อาหาร</h2><ul>
+    <li>พลังงาน 200 kcal/kg/วัน จนถึงอายุ 4 สัปดาห์ · ความจุกระเพาะ ~4 mL/100 g [G]</li>
+    <li>ป้อนทุก 3–4 ชม.ในสัปดาห์แรก แล้วทุก 4–6 ชม. · อุ่นตัวลูกให้ normothermic ก่อนป้อน · tube feeding ในตัวที่ suckle reflex อ่อน [G]</li>
+    <li>Colostrum 1.3 mL/100 g ภายใน 8 ชม.แรก เพื่อ passive transfer [G]; ถ้าห่วงเรื่อง colostrum ให้เสริมทางปากภายใน 8 ชม. (ไม่เกิน 15 ชม.) [DC]</li>
+    <li>Esbilac: ผง 1 ส่วน : น้ำอุ่น 2 ส่วน (ปริมาตร), 31.6 kcal/ช้อนโต๊ะผง, 13.2 kcal/ช้อนโต๊ะหลังผสม, ใช้ภายใน 24 ชม. (ฉลาก PetAg)</li>
+    <li>ColoBoost Pet: 1 ช้อนตวง + น้ำอุ่นจนครบ 60 mL (ฉลาก Amcovet/Raizup) — ค่า kcal ต้องกรอกจากฉลาก</li>
+    <li>พลังงานรวม &lt; 80% ของเป้า → เหลือง, &lt; 50% → แดง (เกณฑ์ของระบบ) · นมแม่วัดปริมาณไม่ได้ → ใช้น้ำหนักเป็นตัวประเมิน</li>
+    <li>Suckle reflex ลดลงพบ 62% ในลูกที่ติดเชื้อ (sepsis) [G] → อ่อน = เหลือง, ไม่มี = แดง</li></ul></div>
+  <div class="card ref"><h2>ขับถ่าย</h2><ul>
+    <li>ลูกที่ยังไม่ขับถ่ายเองต้องกระตุ้นบริเวณอวัยวะเพศ/ทวารด้วยสำลีชุบน้ำอุ่นหลังป้อนนม จนกว่าแม่จะทำเอง [CD]</li>
+    <li>Neonate ปัสสาวะเข้มข้นไม่ได้ (USG ต่ำเป็นปกติ) — ปัสสาวะเข้ม/ไม่มีใน 12 ชม. → เหลือง สงสัย dehydration [G]</li>
+    <li>Fecal score 1–7: 1 แข็งมาก · 2 แข็งพอดี · 3 นิ่มมีรูป · 4 นิ่มกองแบน · 5 กองเละ · 6 เหลวเป็นแอ่ง · 7 เหลวเป็นน้ำ · ค่าเริ่มต้น เขียว 2–4, แดง ≥ 6 (ปรับในตั้งค่าตามมาตรฐานโรงพยาบาล — ลูกที่กินนมอุจจาระนิ่มกว่าสัตว์โต)</li>
+    <li>เทรนด์: score เพิ่มขึ้น ≥ 2 ใน 3 บันทึกล่าสุด → เหลือง · ไม่มีอุจจาระ &gt; 48 ชม. → เหลือง</li></ul></div>
+  <div class="card ref"><h2>APGAR (modified canine) & NVR</h2>
+    <table><tr><th>ข้อ</th><th>0</th><th>1</th><th>2</th></tr>${APGAR.map(x=>`<tr><td>${x.t}</td>${x.o.map(o=>`<td>${o}</td>`).join("")}</tr>`).join("")}</table>
+    <p class="small muted">Grundy Table 7 (Veronesi 2009)</p>
+    <table><tr><th>ขนาดแม่</th><th>อายุ</th><th>Critical</th><th>Moderate</th><th>No distress</th></tr>
+      <tr><td>เล็ก ≤10 kg</td><td>&lt;24 ชม. และ 24 ชม.–7 วัน</td><td>0–3</td><td>4</td><td>5–10</td></tr>
+      <tr><td>กลาง 11–20 kg*</td><td>&lt;24 ชม. และ 24 ชม.–7 วัน</td><td>0–3</td><td>4–5</td><td>6–10</td></tr>
+      <tr><td>ใหญ่ &gt;20 kg</td><td>&lt;24 ชม.</td><td>0–3</td><td>4–5</td><td>6–10</td></tr>
+      <tr><td>ใหญ่ &gt;20 kg</td><td>24 ชม.–7 วัน</td><td>0–3</td><td>4–7</td><td>8–10</td></tr></table>
+    <p class="small muted">Grundy Table 8 · *ขนาดกลางเป็นค่าที่เสนออย่างระมัดระวัง · Critical → resuscitation, active warming, ประคับประคองการหายใจ ภูมิคุ้มกัน และอาหารจนคงที่ · APGAR เป็น snapshot ไม่ใช่ตัวทำนาย prognosis ใช้ซ้ำเพื่อดูการตอบสนองต่อการรักษา · ในระบบ: critical = แดง, moderate = เหลือง (นับเฉพาะคะแนนใน 48 ชม.ล่าสุด)</p>
+    <table><tr><th>NVR</th><th>0</th><th>1</th><th>2</th></tr>${NVR.map(x=>`<tr><td>${x.t}</td>${x.o.map(o=>`<td>${o}</td>`).join("")}</tr>`).join("")}</table>
+    <p class="small muted">Grundy Table 9 (Vassalo 2015) · รวม 0–2 weak (แดง), 3–4 moderate (เหลือง), 5–6 normal vigor</p></div>
+  <div class="card ref"><h2>Neonatal triad</h2><p>Hypothermia · hypoglycemia · dehydration — สัมพันธ์กับการตายของลูกสัตว์ และเป็นอาการเด่นของ sepsis (hypothermia 57.5%, hypoglycemia 65.5%, dehydration 63.7%) [G]</p></div>
+  <div class="card small muted"><b>แหล่งอ้างอิง</b><br>
+    [G] Grundy SA. Canine Neonatal Health. Vet Clin North Am Small Anim Pract. 2023.<br>
+    [CD] Cain J, Davidson A. Canine Cesarean Section: Emergency and Elective. Vet Clin North Am Small Anim Pract. 2023.<br>
+    [DC] Davidson A, Cain J. Canine Pregnancy, Eutocia, and Dystocia. Vet Clin North Am Small Anim Pract. 2023.<br>
+    หมายเหตุ: ทั้ง 3 บทความเป็นข้อมูลในสุนัข ตารางอุณหภูมิตู้กกดัดแปลงจากงานที่ครอบคลุมทั้งลูกสุนัขและลูกแมว · เกณฑ์นี้เป็นเครื่องมือช่วยเฝ้าระวัง ไม่แทนการตรวจร่างกายโดยสัตวแพทย์</div>`;
+}
+
+/* ---------- router & render ---------- */
+let canWrite = !window.READONLY;
+function localGet(k){ try{return localStorage.getItem("nw_"+k)||"";}catch(e){return "";} }
+function localSet(k,v){ try{localStorage.setItem("nw_"+k,v);}catch(e){} }
+
+let pendingRender=false;
+function softRender(){
+  const a=document.activeElement;
+  if (a && a.closest && a.closest("form") && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.type!=="radio" && a.type!=="checkbox"){ pendingRender=true; return; }
+  rerenderKeepScroll = true; render();
+}
+document.addEventListener("focusout", ()=>setTimeout(()=>{ if(pendingRender){ const a=document.activeElement; if(!(a && a.closest && a.closest("form") && /INPUT|SELECT|TEXTAREA/.test(a.tagName))){ pendingRender=false; rerenderKeepScroll=true; render(); } } },50));
+function render(){
+  const app = $("#app");
+  if (!db){ app.innerHTML = dbState==="none" ? `<div class="notice err">เชื่อมต่อฐานข้อมูลไม่ได้ — ลองรีเฟรชหน้า</div>` : `<div class="empty">กำลังเชื่อมต่อฐานข้อมูล…</div>`; return; }
+  if (!loaded.patients){ app.innerHTML = `<div class="empty">กำลังโหลดข้อมูล…${slowNote?"<br><small>ยังติดต่อฐานข้อมูลไม่ได้ ข้อมูลอาจยังไม่อัปเดต</small>":""}</div>`; return; }
+  const keepScroll = window.scrollY;
+  let h = "";
+  if (route.startsWith("hn-")) h = viewPatient(route.slice(3), false);
+  else if (route.startsWith("edit-")) h = viewPatient(route.slice(5), true);
+  else if (window.READONLY && (route==="add"||route==="settings"||route.startsWith("edit-"))) h = viewDashboard();
+  else if (route==="add") h = viewAdd();
+  else if (route==="qr") h = viewQR();
+  else if (route==="settings") h = viewSettings();
+  else if (route==="ref") h = viewRef();
+  else h = viewDashboard();
+
+  // keep in-progress log form values across live re-renders
+  const draft = captureForm("#lform"), adraft = captureForm("#aform"), aopen = $("#aform")?.closest("details")?.open;
+  app.innerHTML = h;
+  if (draft) restoreForm("#lform", draft);
+  if (adraft){ restoreForm("#aform", adraft); const d=$("#aform")?.closest("details"); if(d) d.open = true; } else if (aopen){ const d=$("#aform")?.closest("details"); if(d) d.open = true; }
+  if (draft){ const d=document.querySelector('details[data-key$=":rec"]'); if(d) d.open=true; }
+  bind();
+  if (route==="qr") drawQRs(patients.filter(p=>p.active!==false));
+  if (route.startsWith("hn-") && rerenderKeepScroll) window.scrollTo(0, keepScroll);
+}
+let rerenderKeepScroll = false;
+function captureForm(sel){ const f=$(sel); if(!f) return null; const o={}; let dirty=false; for(const el of f.elements){ if(!el.name) continue; if(el.type==="radio"){ if(el.checked){o[el.name]=el.value; if(el.value) dirty=true;} } else if(el.type==="checkbox"){o[el.name]=el.checked; if(el.checked) dirty=true;} else { o[el.name]=el.value; if(el.value && el.name!=="at" && el.name!=="initials") dirty=true; } } return dirty?o:null; }
+function restoreForm(sel,o){ const f=$(sel); if(!f) return; for(const el of f.elements){ if(!(el.name in o)) continue; if(el.type==="radio") el.checked = el.value===o[el.name]; else if(el.type==="checkbox") el.checked=o[el.name]; else el.value=o[el.name]; } }
+
+function onRoute(){
+  const r = (location.hash||"").replace(/^#/,"");
+  route = r; setNav(); rerenderKeepScroll = false;
+  const pid = r.startsWith("hn-") ? r.slice(3) : r.startsWith("edit-") ? r.slice(5) : null;
+  if (pid && patLogs.pid !== pid) subscribePatient(pid);
+  render(); window.scrollTo(0,0);
+}
+
+/* ---------- actions ---------- */
+function bind(){
+  const pf = $("#pform"); if (pf) pf.onsubmit = savePatient;
+  const lf = $("#lform"); if (lf) lf.onsubmit = saveLog;
+  const sf = $("#sform"); if (sf) sf.onsubmit = saveSettings;
+  const sr = $("#sreset"); if (sr) sr.onclick = () => { const keep = S.baseUrl; S = {...DEFAULTS, baseUrl: keep}; render(); toast("คืนค่าเริ่มต้นแล้ว — กดบันทึกเพื่อใช้"); };
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>delLog(b.dataset.del, b));
+  const dc = $("#discharge"); if (dc) dc.onclick = () => confirmInline(dc, "ยืนยันจำหน่าย?", ()=>setActive(false));
+  const ra = $("#readmit"); if (ra) ra.onclick = () => setActive(true);
+  document.querySelectorAll("details[data-key]").forEach(d=>d.addEventListener("toggle",()=>{ secState[d.dataset.key]=d.open; }));
+  const orc = $("#openrec"); if (orc) orc.onclick = () => { const d=document.querySelector('details[data-key$=":rec"]'); d.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); };
+  const oap = $("#openap"); if (oap) oap.onclick = () => { const d=document.querySelector('details[data-key$=":apgar"]'); d.open=true; const f=$("#apdet"); if(f) f.open=true; d.scrollIntoView({behavior:"smooth",block:"start"}); };
+  const dp = $("#delpat"); if (dp) dp.onclick = () => confirmInline(dp, "ยืนยันลบถาวร?", delPatient);
+  const af = $("#aform"); if (af){ af.onsubmit = saveApgar; af.oninput = () => apgarTotals(af); apgarTotals(af); }
+  const q1 = $("#qrone"); if (q1) q1.onclick = () => { const p = patients.find(x=>x.id===route.slice(3)); const box=$("#qronebox"); if(!qrUrl(p)){box.innerHTML=`<div class="notice warn">ตั้งค่าลิงก์ของหน้านี้ก่อนในหน้า <a href="#settings">ตั้งค่า</a></div>`;return;} box.innerHTML=`<div style="max-width:220px">${qrCard(p)}</div>`; drawQRs([p]); };
+}
+function confirmInline(btn, msg, fn){
+  if (btn.dataset.armed){ fn(); return; }
+  btn.dataset.armed = "1"; const t = btn.textContent; btn.textContent = msg;
+  setTimeout(()=>{ if(btn.isConnected){ btn.textContent=t; delete btn.dataset.armed; } }, 4000);
+}
+function writeErr(e){
+  if (e && e.code==="invalid_argument"){ canWrite=false; toast("ไม่มีสิทธิ์บันทึก / ข้อมูลไม่ถูกต้อง"); }
+  else if (e && e.code==="quota_exceeded") toast("ฐานข้อมูลเต็ม — ลบบันทึกของผู้ป่วยที่จำหน่ายแล้ว");
+  else toast("บันทึกไม่สำเร็จ ลองอีกครั้ง");
+  console.error(e);
+}
+async function savePatient(ev){
+  ev.preventDefault();
+  const fd = new FormData(ev.target), o = Object.fromEntries(fd.entries());
+  const hn = o.hn.trim(); const id = pidOf(hn);
+  if (!id){ toast("HN ไม่ถูกต้อง"); return; }
+  const existing = patients.find(p=>p.id===id);
+  const editing = route.startsWith("edit-");
+  if (existing && !editing){ toast("HN นี้มีอยู่แล้ว"); location.hash = "hn-"+id; return; }
+  const doc = { hn, name:o.name.trim(), species:o.species, sex:o.sex, pen:o.pen.trim(), dob: o.dob ? new Date(o.dob).getTime() : null,
+    birthWeight: num(o.birthWeight), dam:o.dam.trim(), damSize:o.damSize||"", marks:o.marks.trim(), note:o.note.trim(),
+    active: existing ? existing.active!==false : true, createdAt: existing?.createdAt || Date.now(), updatedAt: Date.now() };
+  const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true;
+  try { await db.doc("patients/"+id).set(doc); toast("บันทึกแล้ว"); location.hash = "hn-"+id; }
+  catch(e){ writeErr(e); btn.disabled=false; }
+}
+async function saveLog(ev){
+  ev.preventDefault();
+  const pid = route.slice(3);
+  const fd = new FormData(ev.target), o = Object.fromEntries(fd.entries());
+  const rec = { pid, at: o.at ? new Date(o.at).getTime() : Date.now(), initials:(o.initials||"").trim(), uid: uid||null,
+    incTemp:num(o.incTemp), rectTemp:num(o.rectTemp), weight:num(o.weight), feed:o.feed||null, volume:num(o.volume),
+    tube: !!fd.get("tube"), suckle:o.suckle||null, urine:o.urine||null, urineColor: o.urine==="yes" ? (o.urineColor||null) : null,
+    fecal:num(o.fecal), stoolNote:(o.stoolNote||"").trim(), note:(o.note||"").trim(), createdAt: Date.now() };
+  const filled = ["incTemp","rectTemp","weight","feed","suckle","urine","fecal"].some(k=>rec[k]!=null) || rec.note || rec.stoolNote;
+  if (!filled){ toast("ยังไม่ได้กรอกข้อมูล"); return; }
+  if (rec.incTemp!=null && (rec.incTemp<15||rec.incTemp>45)){ toast("ตรวจสอบอุณหภูมิตู้กกอีกครั้ง"); return; }
+  if (rec.weight!=null && (rec.weight<20||rec.weight>20000)){ toast("ตรวจสอบน้ำหนัก (หน่วยกรัม)"); return; }
+  if (rec.initials) localSet("initials", rec.initials);
+  const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true;
+  try { await db.collection("logs").doc().set(rec); ev.target.reset(); secState[pid+":rec"]=false; toast("บันทึกแล้ว"); render(); window.scrollTo(0,0); }
+  catch(e){ writeErr(e); btn.disabled=false; }
+}
+function apgarTotals(f){
+  for (const [pre, arr, max, cls, el] of [["ap",APGAR,10,apgarClass,"#apsum"],["nv",NVR,6,nvrClass,"#nvsum"]]){
+    const vals = arr.map(x=>f.elements[pre+"_"+x.k].value); const box = $(el);
+    if (vals.every(v=>v==="")){ box.className="pill grey"; box.textContent=`–/${max}`; continue; }
+    const t = vals.reduce((a,v)=>a+(+v||0),0); const p = patients.find(x=>x.id===route.slice(3));
+    const c = pre==="ap" ? apgarClass(t, p?ageAt(p, new Date(f.elements.at.value).getTime()):null, p?.damSize) : nvrClass(t);
+    box.className = "pill "+c.lv; box.textContent = `${t}/${max}${vals.some(v=>v==="")?" (ยังไม่ครบ)":" · "+c.t}`;
+  }
+}
+async function saveApgar(ev){
+  ev.preventDefault();
+  const f = ev.target, pid = route.slice(3);
+  const grab = (pre, arr) => { const v = arr.map(x=>f.elements[pre+"_"+x.k].value); if (v.every(x=>x==="")) return undefined; if (v.some(x=>x==="")) return null; const o = {}; arr.forEach((x,i)=>o[x.k]=+v[i]); o.total = v.reduce((a,b)=>a+ +b,0); return o; };
+  const apgar = grab("ap", APGAR), nvr = grab("nv", NVR);
+  if (apgar===null || nvr===null){ toast("กรอกให้ครบทุกข้อในชุดที่ประเมิน"); return; }
+  if (!apgar && !nvr){ toast("ยังไม่ได้กรอกคะแนน"); return; }
+  const initials = (f.elements.initials.value||"").trim(); if (initials) localSet("initials", initials);
+  const rec = {pid, at: f.elements.at.value ? new Date(f.elements.at.value).getTime() : Date.now(), initials, uid: uid||null, createdAt: Date.now()};
+  if (apgar) rec.apgar = apgar; if (nvr) rec.nvr = nvr;
+  const btn = f.querySelector("button[type=submit]"); btn.disabled = true;
+  try { await db.collection("logs").doc().set(rec); toast("บันทึก APGAR แล้ว"); render(); } catch(e){ writeErr(e); btn.disabled=false; }
+}
+async function delPatient(){
+  const id = route.slice(3);
+  try{
+    const s = await db.collection("logs").where("pid","==",id).get();
+    for (const d of s.docs){ await db.doc("logs/"+d.id).delete(); }
+    if (patLogs.unsub){ patLogs.unsub(); patLogs = {pid:null, logs:[], unsub:null, loaded:false}; }
+    await db.doc("patients/"+id).delete(); toast("ลบแล้ว"); location.hash = "";
+  }catch(e){ writeErr(e); }
+}
+async function delLog(id, btn){
+  confirmInline(btn, "ยืนยัน", async ()=>{ try{ await db.doc("logs/"+id).delete(); toast("ลบแล้ว"); }catch(e){ writeErr(e); } });
+}
+async function setActive(v){
+  const id = route.slice(3);
+  try{ await db.doc("patients/"+id).update({active:v, updatedAt:Date.now(), dischargedAt: v?null:Date.now()}); toast(v?"รับกลับเข้า ward":"จำหน่ายแล้ว"); }catch(e){ writeErr(e); }
+}
+async function saveSettings(ev){
+  ev.preventDefault();
+  const o = Object.fromEntries(new FormData(ev.target).entries());
+  const out = {};
+  for (const k of Object.keys(DEFAULTS)){ if (k==="baseUrl") out[k]=(o[k]||"").trim(); else { const v = num(o[k]); out[k] = v==null ? DEFAULTS[k] : v; } }
+  if (out.baseUrl && !/^https:\/\//.test(out.baseUrl)){ toast("ลิงก์ต้องขึ้นต้นด้วย https://"); return; }
+  try{ await db.doc("settings/main").set(out); toast("บันทึกการตั้งค่าแล้ว"); }catch(e){ writeErr(e); }
+}
+
+/* ---------- Google Apps Script data layer (Google Sheet) ---------- */
+let EXEC_URL = "";
+function makeGasDb(){
+  const store = {patients:{}, logs:{}, settings:{}};
+  const listeners = new Set(); let ready = false, lastRaw = "";
+  const call = (fn, ...args) => new Promise((res, rej) => google.script.run
+    .withSuccessHandler(res).withFailureHandler(e => rej({code: /สิทธิ์|permission/i.test(String(e&&e.message)) ? "invalid_argument" : "unavailable", message: String(e && e.message || e)}))[fn](...args));
+  const snapDoc = (col, id) => { const d = store[col] && store[col][id]; return {id, exists: !!d, data: () => d, metadata: {fromCache: false}}; };
+  const notify = () => listeners.forEach(l => { try { l.fire(); } catch(e){ console.error(e); } });
+  const newId = () => "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  function docRef(col, id){
+    return { id,
+      get: async () => { if (!ready) await refresh(); return snapDoc(col, id); },
+      set: async data => { await call("writeDoc", col, id, JSON.stringify(data)); store[col][id] = data; notify(); },
+      update: async data => { const cur = store[col][id]; if (!cur) throw {code:"invalid_argument", message:"not found"}; const n = {...cur, ...data}; await call("writeDoc", col, id, JSON.stringify(n)); store[col][id] = n; notify(); },
+      delete: async () => { await call("deleteDoc", col, id); delete store[col][id]; notify(); },
+      onSnapshot(next, err){ const l = {fire: () => next(snapDoc(col, id)), err}; listeners.add(l); if (ready) setTimeout(l.fire, 0); return () => listeners.delete(l); }
+    };
+  }
+  function query(col, filters){
+    const run = () => { const docs = Object.keys(store[col] || {}).filter(id => filters.every(([f, op, v]) => { const x = store[col][id][f]; return op === "==" ? x === v : op === ">=" ? x >= v : true; })).map(id => snapDoc(col, id)); return {docs, size: docs.length, empty: !docs.length}; };
+    return {
+      where: (f, op, v) => query(col, [...filters, [f, op, v]]),
+      get: async () => { if (!ready) await refresh(); return run(); },
+      onSnapshot(next, err){ const l = {fire: () => next(run()), err}; listeners.add(l); if (ready) setTimeout(l.fire, 0); return () => listeners.delete(l); },
+      doc: id => docRef(col, id || newId())
+    };
+  }
+  async function refresh(){
+    const raw = await call("getAllData");
+    if (raw === lastRaw && ready) return;
+    lastRaw = raw; const r = JSON.parse(raw);
+    store.patients = r.patients || {}; store.logs = r.logs || {}; store.settings = r.settings || {}; EXEC_URL = r.execUrl || "";
+    ready = true; notify();
+  }
+  refresh().catch(e => listeners.forEach(l => l.err && l.err(e)));
+  setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh().catch(() => {}); });
+  return { doc: p => { const [c, i] = p.split("/"); return docRef(c, i); }, collection: c => query(c, []) };
+}
+
+/* ---------- data subscriptions ---------- */
+let dbState = "wait", slowNote = false;
+function subscribePatient(pid){
+  if (patLogs.unsub) patLogs.unsub();
+  patLogs = {pid, logs:[], unsub:null, loaded:false};
+  patLogs.unsub = db.collection("logs").where("pid","==",pid).onSnapshot(s=>{
+    patLogs.logs = s.docs.map(d=>({id:d.id, ...d.data()})); patLogs.loaded = true;
+    softRender();
+  }, e=>{ console.error(e); toast("โหลดประวัติไม่สำเร็จ"); });
+}
+(async function init(){
+  window.addEventListener("hashchange", onRoute);
+  db = makeGasDb(); canWrite = !window.READONLY;
+  const start = await new Promise(res => { try { google.script.url.getLocation(l => res(l && l.parameter && l.parameter.hn ? "hn-" + pidOf(l.parameter.hn) : "")); } catch(e){ res(""); } setTimeout(() => res(""), 3000); });
+  if (start && !location.hash) { try { location.hash = start; } catch(e){} }
+  route = (location.hash||"").replace(/^#/,""); setNav();
+  const slow = setTimeout(()=>{ slowNote=true; render(); }, 10000);
+  db.collection("patients").onSnapshot(s=>{
+    clearTimeout(slow); slowNote=false;
+    patients = s.docs.map(d=>({id:d.id, ...d.data()})); loaded.patients = true;
+    softRender();
+  }, e=>{ clearTimeout(slow); console.error(e); $("#app").innerHTML = `<div class="notice err">โหลดข้อมูลไม่สำเร็จ: ${esc(e.message||e.code)}</div>`; });
+  db.collection("logs").where("at",">=",LOGWINDOW_START).onSnapshot(s=>{
+    recentLogs = s.docs.map(d=>({id:d.id, ...d.data()})); loaded.logs = true;
+    if (!(route.startsWith("hn-") && patLogs.loaded)) softRender();
+  }, e=>console.error(e));
+  db.doc("settings/main").onSnapshot(s=>{
+    S = {...DEFAULTS, ...(s.exists ? s.data() : {})}; loaded.settings = true; softRender();
+  }, e=>console.error(e));
+  const pid = route.startsWith("hn-") ? route.slice(3) : route.startsWith("edit-") ? route.slice(5) : null;
+  if (pid) subscribePatient(pid);
+  render();
+})();
+</script>
+</body>
+</html>
